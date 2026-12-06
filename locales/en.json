@@ -1,0 +1,22 @@
+{
+  "studioTitle": "ANIMA 3D CARTOON STUDIO",
+  "appDescription": "Broadcast-Grade 3D Animation & Real-Time Rendering Pipeline",
+  "exportTitle": "Export Center",
+  "historyTitle": "History",
+  "analyticsTitle": "Analytics",
+  "subtitlesTitle": "Subtitles",
+  "directorTitle": "Story Director",
+  "timelineTitle": "Timeline",
+  "castTitle": "Characters",
+  "audioTitle": "Audio Console",
+  "play": "Play",
+  "pause": "Pause",
+  "render": "Render",
+  "export": "Export",
+  "newProject": "New Project",
+  "saveProject": "Save Project",
+  "settings": "Settings",
+  "module41Badge": "Module 41: Accessibility & Subtitle Studio",
+  "urduToggle": "اردو",
+  "englishToggle": "English"
+}
