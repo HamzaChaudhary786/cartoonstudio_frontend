@@ -16,9 +16,24 @@ export function isStructuralToken(token: string | null | undefined): boolean {
   const structuralPrefixes = [
     "scene", "act", "shot", "part", "chapter", "episode", "visual", "audio",
     "camera", "sfx", "sound", "lighting", "director", "narrator", "storyteller",
-    "the end", "char_auto_scene"
+    "voiceover", "char_narrator", "the end", "char_auto_scene"
   ];
   return structuralPrefixes.some((p) => clean === p || clean.startsWith(`${p} `) || clean.startsWith(`${p}:`) || clean.startsWith(`${p}_`) || clean.startsWith(p));
+}
+
+export function isNarratorProxyCharacter(
+  char: Pick<Character, "id" | "name"> | null | undefined,
+  allowExplicitProfessorHoot: boolean = false
+): boolean {
+  if (!char) return false;
+  const idLow = (char.id || "").toLowerCase().trim();
+  const nameLow = (char.name || "").toLowerCase().trim();
+  if (allowExplicitProfessorHoot && (nameLow.includes("professor hoot") || idLow === "char_narrator_owl")) {
+    return false;
+  }
+  if (idLow === "char_narrator_owl" || idLow.startsWith("char_narrator")) return true;
+  if (isStructuralToken(idLow) || isStructuralToken(nameLow)) return true;
+  return /\b(narrator|storyteller|voiceover)\b/i.test(nameLow);
 }
 
 /**
@@ -41,12 +56,24 @@ export function resolveSceneCharacters(
     };
   }
 
+  const explicitProfessorHoot = /\bprofessor\s+hoot\b/i.test(
+    `${scene.visual_prompt || ""} ${scene.visual_cue || ""} ${(scene.dialogue_lines || []).map((d) => `${d.speaker_name || ""} ${d.speaker_id || ""}`).join(" ")}`
+  );
+
   // 1. Resolve Primary Character (Actor 1)
   let primaryChar: Character | null = null;
   if (scene.character_id && !isStructuralToken(scene.character_id)) {
-    primaryChar = allCharacters.find((c) => c.id === scene.character_id) || null;
+    const foundPrimary = allCharacters.find((c) => c.id === scene.character_id) || null;
+    if (foundPrimary && !isNarratorProxyCharacter(foundPrimary, explicitProfessorHoot)) {
+      primaryChar = foundPrimary;
+    }
   }
-  if (!primaryChar && defaultHero && !isStructuralToken(defaultHero.id)) {
+  if (
+    !primaryChar &&
+    defaultHero &&
+    !isStructuralToken(defaultHero.id) &&
+    !isNarratorProxyCharacter(defaultHero, explicitProfessorHoot)
+  ) {
     primaryChar = defaultHero;
   }
 
@@ -89,20 +116,29 @@ export function resolveSceneCharacters(
     scene.companion_character_id !== "none" &&
     !isStructuralToken(scene.companion_character_id)
   ) {
-    companionChar = allCharacters.find((c) => c.id === scene.companion_character_id) || null;
+    const foundComp = allCharacters.find((c) => c.id === scene.companion_character_id) || null;
+    if (foundComp && !isNarratorProxyCharacter(foundComp, explicitProfessorHoot)) {
+      companionChar = foundComp;
+    }
   }
 
   // Check scene active_characters or stage_placements for co-star if not pinned
   if (!companionChar && scene.active_characters && scene.active_characters.length > 1) {
     const compId = scene.active_characters.find((id) => id !== primaryChar?.id && !isStructuralToken(id));
     if (compId) {
-      companionChar = allCharacters.find((c) => c.id === compId) || null;
+      const foundComp = allCharacters.find((c) => c.id === compId) || null;
+      if (foundComp && !isNarratorProxyCharacter(foundComp, explicitProfessorHoot)) {
+        companionChar = foundComp;
+      }
     }
   }
   if (!companionChar && scene.stage_placements && scene.stage_placements.length > 1) {
     const compP = scene.stage_placements.find((p) => p.character_id !== primaryChar?.id && !isStructuralToken(p.character_id));
     if (compP) {
-      companionChar = allCharacters.find((c) => c.id === compP.character_id) || null;
+      const foundComp = allCharacters.find((c) => c.id === compP.character_id) || null;
+      if (foundComp && !isNarratorProxyCharacter(foundComp, explicitProfessorHoot)) {
+        companionChar = foundComp;
+      }
     }
   }
 

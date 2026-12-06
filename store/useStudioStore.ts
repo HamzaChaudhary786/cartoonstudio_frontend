@@ -401,7 +401,7 @@ export const useStudioStore = create<StudioState>((set, get) => ({
     saturation: 1.1,
     temperature: 0.0,
     tint: 0.0,
-    bloomStrength: 0.24,
+    bloomStrength: 0.14,
     vignetteIntensity: 0.3,
     threeWay: {
       lift: { x: 0, y: 0, offset: 0 },
@@ -1279,10 +1279,14 @@ export const useStudioStore = create<StudioState>((set, get) => ({
             scenesCopy[i].subtitle_words = lines[0]?.subtitle_words;
             scenesCopy[i].duration_seconds = Math.max(2.6, Number(sumDur.toFixed(1)));
           } else if (!scenesCopy[i].audio_url && scenesCopy[i].narration_text?.trim()) {
-            const audRes = await generateSceneAudio(i, scenesCopy[i].narration_text, voiceId);
-            scenesCopy[i].audio_url = audRes.audio_url;
-            scenesCopy[i].duration_seconds = audRes.duration_seconds;
-            scenesCopy[i].subtitle_words = audRes.subtitle_words;
+            const narTrim = scenesCopy[i].narration_text.trim().toLowerCase();
+            const visRef = `${scenesCopy[i].visual_cue || ""} ${scenesCopy[i].visual_prompt || ""}`.trim().toLowerCase();
+            if (!(narTrim.length > 15 && visRef.includes(narTrim))) {
+              const audRes = await generateSceneAudio(i, scenesCopy[i].narration_text, narratorVoiceId || voiceId);
+              scenesCopy[i].audio_url = audRes.audio_url;
+              scenesCopy[i].duration_seconds = audRes.duration_seconds;
+              scenesCopy[i].subtitle_words = audRes.subtitle_words;
+            }
           }
           set({ scenes: [...scenesCopy] });
         } catch (e) {
@@ -1487,11 +1491,15 @@ export const useStudioStore = create<StudioState>((set, get) => ({
         updated[idx].audio_url = lines[0].audio_url;
         updated[idx].subtitle_words = lines[0].subtitle_words;
         updated[idx].duration_seconds = Math.max(3.0, Number(sumDur.toFixed(1)));
-      } else {
-        const res = await generateSceneAudio(idx, scene.narration_text, voiceId);
-        updated[idx].audio_url = res.audio_url;
-        updated[idx].duration_seconds = res.duration_seconds;
-        updated[idx].subtitle_words = res.subtitle_words;
+      } else if (scene.narration_text?.trim()) {
+        const narTrim = scene.narration_text.trim().toLowerCase();
+        const visRef = `${scene.visual_cue || ""} ${scene.visual_prompt || ""}`.trim().toLowerCase();
+        if (!(narTrim.length > 15 && visRef.includes(narTrim))) {
+          const res = await generateSceneAudio(idx, scene.narration_text, narratorVoiceId || voiceId);
+          updated[idx].audio_url = res.audio_url;
+          updated[idx].duration_seconds = res.duration_seconds;
+          updated[idx].subtitle_words = res.subtitle_words;
+        }
       }
       set({ scenes: updated });
     } catch (err: any) {

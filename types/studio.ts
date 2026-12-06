@@ -32,7 +32,13 @@ export type CharacterActionType =
   | "touch_flower"
   | "open_box"
   | "hold_hands"
-  | "ride_horse";
+  | "ride_horse"
+  | "wake_up"
+  | "stretch_paws"
+  | "push_branch"
+  | "cautious_approach"
+  | "perch"
+  | "idle";
 export type EnvironmentType =
   | "sunny_park"
   | "sky_islands"
@@ -60,7 +66,15 @@ export type EnvironmentType =
   | "deep_ocean"
   | "alien_planet"
   | "medieval_castle"
-  | "volcanic_cavern";
+  | "volcanic_cavern"
+  | "volcano_island"
+  | "prehistoric_island"
+  | "magical_waterfall"
+  | "flower_meadow"
+  | "sunset_hill"
+  | "forest_fork_path"
+  | "forest_fallen_log"
+  | "cozy_wooden_cabin";
 export type InteractionModeType =
   | "solo"
   | "walk_and_talk"
@@ -79,7 +93,7 @@ export type InteractionModeType =
   | "hold_hands";
 export type ScenarioModeType = "auto" | InteractionModeType;
 export type TimeOfDayType = "morning" | "sunset" | "night";
-export type WeatherType = "clear" | "sparkles" | "snow" | "bubbles" | "confetti" | "lanterns" | "butterflies";
+export type WeatherType = "clear" | "sparkles" | "snow" | "bubbles" | "confetti" | "lanterns" | "butterflies" | "rain" | "fireflies";
 export type CameraShotType = "auto" | "wide" | "medium" | "closeup" | "over_shoulder" | "low_angle";
 export type JobStatusType = "queued" | "processing" | "completed" | "failed";
 

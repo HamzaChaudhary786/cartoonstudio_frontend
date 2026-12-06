@@ -16,6 +16,8 @@ import {
   animateDuoCharacters3D,
   applyStudioEnvironment3D,
   getEnvironmentLightingConfig,
+  resolveVisualDirectives,
+  VisualDirectives,
   mapClipIdToActionName,
   applySkeletalClipOverride,
   CharacterRig3D,
@@ -60,7 +62,7 @@ interface Props {
   heightClass?: string;
   showControls?: boolean;
   isTalking?: boolean;
-  activeSpeaker?: "hero" | "companion" | "narrator";
+  activeSpeaker?: "hero" | "companion" | "narrator" | "none";
   defaultFaceZoom?: boolean;
   visualDesc?: string;
   targetObjects?: string[];
@@ -110,6 +112,11 @@ export const ThreeCharacterCanvas = forwardRef<ThreeCharacterCanvasHandle, Props
     const rigRef = useRef<CharacterRig3D | null>(null);
     const companionRigRef = useRef<CharacterRig3D | null>(null);
     const worldRef = useRef<World3D | null>(null);
+    const hemiLightRef = useRef<THREE.HemisphereLight | null>(null);
+    const dirLightRef = useRef<THREE.DirectionalLight | null>(null);
+    const frontFillRef = useRef<THREE.DirectionalLight | null>(null);
+    const rimLightRef = useRef<THREE.DirectionalLight | null>(null);
+    const bloomPassRef = useRef<UnrealBloomPass | null>(null);
 
     const [activeAction, setActiveAction] = useState<string>(propAction || "talk");
     const [userActionOverride, setUserActionOverride] = useState<string | null>(null);
@@ -141,9 +148,34 @@ export const ThreeCharacterCanvas = forwardRef<ThreeCharacterCanvasHandle, Props
     const compActionRef = useRef<string>(propCompanionAction || propAction || "talk");
     const interactionRef = useRef<string>(interaction);
     const talkRef = useRef<boolean>(isTalking || lipSyncDemo);
-    const speakerRef = useRef<"hero" | "companion" | "narrator">(activeSpeaker);
+    const speakerRef = useRef<"hero" | "companion" | "narrator" | "none">(activeSpeaker);
     const beatTagRef = useRef<string | undefined>(beatTag);
     const isPausedRef = useRef<boolean>(isPaused);
+    const directivesRef = useRef<VisualDirectives>(
+      resolveVisualDirectives(visualDesc, {
+        environment,
+        timeOfDay,
+        weather,
+        heroAction: userActionOverride || propAction || activeAction,
+        companionAction: propCompanionAction || propAction || "walk",
+        interaction,
+        sceneProp,
+        targetObjects,
+      })
+    );
+
+    useEffect(() => {
+      directivesRef.current = resolveVisualDirectives(visualDesc, {
+        environment,
+        timeOfDay,
+        weather,
+        heroAction: userActionOverride || propAction || activeAction,
+        companionAction: propCompanionAction || propAction || "walk",
+        interaction,
+        sceneProp,
+        targetObjects,
+      });
+    }, [visualDesc, environment, timeOfDay, weather, userActionOverride, propAction, activeAction, propCompanionAction, interaction, sceneProp, targetObjects]);
 
     useEffect(() => {
       isPausedRef.current = isPaused;
@@ -268,7 +300,6 @@ export const ThreeCharacterCanvas = forwardRef<ThreeCharacterCanvasHandle, Props
       renderer.shadowMap.enabled = true;
       renderer.shadowMap.type = THREE.PCFShadowMap;
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 0.98;
       applyStudioEnvironment3D(renderer, scene);
       rendererRef.current = renderer;
 
@@ -284,12 +315,13 @@ export const ThreeCharacterCanvas = forwardRef<ThreeCharacterCanvasHandle, Props
       composer.addPass(new RenderPass(scene, camera));
       try {
         const gtaoPass = new GTAOPass(scene, camera, width, height);
-        gtaoPass.blendIntensity = 0.8;
+        gtaoPass.blendIntensity = 0.34;
         composer.addPass(gtaoPass);
       } catch (err) {
         console.warn("[GTAOPass Canvas] Notice:", err);
       }
-      const bloomPass = new UnrealBloomPass(new THREE.Vector2(width, height), 0.22, 0.36, 1.02);
+      const bloomPass = new UnrealBloomPass(new THREE.Vector2(width, height), 0.14, 0.32, 1.15);
+      bloomPassRef.current = bloomPass;
       composer.addPass(bloomPass);
       composer.addPass(new OutputPass());
       composerRef.current = composer;
@@ -299,10 +331,13 @@ export const ThreeCharacterCanvas = forwardRef<ThreeCharacterCanvasHandle, Props
 
       // Studio Pixar Three-Point Lighting with Front Key & Rim
       const lightCfg = getEnvironmentLightingConfig(environment, timeOfDay);
+      renderer.toneMappingExposure = lightCfg.exposure;
+
       const hemi = new THREE.HemisphereLight(lightCfg.hemiSky, lightCfg.hemiGround, lightCfg.hemiIntensity);
+      hemiLightRef.current = hemi;
       scene.add(hemi);
 
-      const dirLight = new THREE.DirectionalLight(lightCfg.sunColor, lightCfg.sunIntensity * 0.62);
+      const dirLight = new THREE.DirectionalLight(lightCfg.sunColor, lightCfg.sunIntensity * 0.92);
       dirLight.position.set(...lightCfg.sunPos);
       dirLight.castShadow = true;
       dirLight.shadow.mapSize.set(2048, 2048);
@@ -314,15 +349,18 @@ export const ThreeCharacterCanvas = forwardRef<ThreeCharacterCanvasHandle, Props
       dirLight.shadow.camera.bottom = -4;
       dirLight.shadow.bias = -0.0005;
       dirLight.shadow.normalBias = 0.02;
+      dirLightRef.current = dirLight;
       scene.add(dirLight);
 
-      // Soft front-fill for flattering facial lighting
-      const frontFill = new THREE.DirectionalLight("#FFE8EC", 0.45);
-      frontFill.position.set(-1.5, 2.8, 5.5);
+      // Soft front-fill for clear facial visibility without washing out skin tones
+      const frontFill = new THREE.DirectionalLight("#FFF1F2", Math.max(0.56, lightCfg.hemiIntensity * 0.76));
+      frontFill.position.set(-1.5, 2.8, 5.8);
+      frontFillRef.current = frontFill;
       scene.add(frontFill);
 
-      const rimLight = new THREE.DirectionalLight(lightCfg.rimColor, lightCfg.rimIntensity * 1.35);
+      const rimLight = new THREE.DirectionalLight(lightCfg.rimColor, lightCfg.rimIntensity);
       rimLight.position.set(0.6, 3.8, -3.2);
+      rimLightRef.current = rimLight;
       scene.add(rimLight);
 
       let frameId = 0;
@@ -362,17 +400,18 @@ export const ThreeCharacterCanvas = forwardRef<ThreeCharacterCanvasHandle, Props
         }
 
         if (rigRef.current) {
-          const talkingNow = talkRef.current || lipSyncDemo;
+          const isExplicitNonSpeaker = speakerRef.current === "narrator" || speakerRef.current === "none";
+          const talkingNow = lipSyncDemo || (talkRef.current && !isExplicitNonSpeaker);
           const mouthPulse = talkingNow
             ? Math.max(0.12, Math.abs(Math.sin(t * 11.0)) * 0.72 + Math.abs(Math.sin(t * 6.3)) * 0.28)
-            : 0.05;
+            : 0.0;
 
           const isPortrait = (mountRef.current?.clientWidth || 400) / (mountRef.current?.clientHeight || 320) < 1.0;
           const useCompanion = Boolean(companionRigRef.current && interactionRef.current !== "solo");
-          const heroMouth = (speakerRef.current === "hero" || lipSyncDemo) ? mouthPulse : (speakerRef.current === "narrator" ? 0.05 : mouthPulse);
-          const compMouth = (speakerRef.current === "companion" && !lipSyncDemo) ? mouthPulse : 0.05;
+          const heroMouth = talkingNow && (lipSyncDemo || speakerRef.current === "hero") ? mouthPulse : 0.0;
+          const compMouth = talkingNow && !lipSyncDemo && speakerRef.current === "companion" ? mouthPulse : 0.0;
           const duoSpeaker: "hero" | "companion" | "none" =
-            talkingNow ? (lipSyncDemo ? "hero" : (speakerRef.current !== "narrator" ? speakerRef.current : "none")) : "none";
+            talkingNow ? (lipSyncDemo ? "hero" : (speakerRef.current === "companion" ? "companion" : speakerRef.current === "hero" ? "hero" : "none")) : "none";
 
           if (cameraRef.current) {
             const targetCardFov = isPortrait ? (useCompanion ? 56 : 50) : 40;
@@ -382,24 +421,25 @@ export const ThreeCharacterCanvas = forwardRef<ThreeCharacterCanvasHandle, Props
             }
           }
 
+          const activeDirectives = directivesRef.current;
           const resolvedHeroAction = selectedClip
             ? mapClipIdToActionName(selectedClip.clip_id)
-            : actionRef.current;
+            : (userActionOverride || activeDirectives.heroAction || actionRef.current);
 
           if (rigRef.current) {
             (rigRef.current as any)._libraryClipOverrideActive = Boolean(selectedClip || blendTrackBId);
           }
 
           animateDuoCharacters3D(rigRef.current, useCompanion ? companionRigRef.current : null, worldRef.current, {
-            interaction: interactionRef.current || (useCompanion ? "face_to_face" : "solo"),
+            interaction: activeDirectives.interaction || interactionRef.current || (useCompanion ? "walk_and_talk" : "solo"),
             heroAction: resolvedHeroAction,
-            companionAction: compActionRef.current,
+            companionAction: activeDirectives.companionAction || compActionRef.current,
             activeSpeaker: duoSpeaker,
             heroMouth,
             companionMouth: compMouth,
             t,
             progress: (t * 0.22) % 1,
-            moveAcrossScene: false,
+            moveAcrossScene: activeDirectives.hasMotionCue,
             beatTag: beatTagRef.current,
             heroEmotion: character.expression || "happy",
             companionEmotion: companionCharacter?.expression || "happy",
@@ -467,8 +507,20 @@ export const ThreeCharacterCanvas = forwardRef<ThreeCharacterCanvasHandle, Props
         scene.remove(worldRef.current.group);
       }
       const effectiveAct = propAction || activeAction;
-      let resolvedEnv = environment;
-      let resolvedProp = sceneProp;
+      const directives = resolveVisualDirectives(visualDesc, {
+        environment,
+        timeOfDay,
+        weather,
+        heroAction: effectiveAct,
+        companionAction: propCompanionAction,
+        interaction,
+        sceneProp,
+        targetObjects,
+      });
+      let resolvedEnv = directives.environment;
+      let resolvedTod = directives.timeOfDay;
+      let resolvedWeather = directives.weather;
+      let resolvedProp = directives.sceneProp;
       if (!resolvedProp) {
         if (effectiveAct === "sleep_bed") {
           resolvedProp = "bed";
@@ -480,11 +532,32 @@ export const ThreeCharacterCanvas = forwardRef<ThreeCharacterCanvasHandle, Props
           if (!propAction) resolvedEnv = "playground_park";
         }
       }
-      const effectiveTargetObjs = targetObjects && targetObjects.length > 0 ? targetObjects : (resolvedProp ? [resolvedProp] : []);
-      const world = buildEnvironment3D(resolvedEnv, timeOfDay, weather, resolvedProp, visualDesc, effectiveTargetObjs);
+      const effectiveTargetObjs = Array.from(new Set([...(targetObjects || []), ...directives.targetObjects, ...(resolvedProp ? [resolvedProp] : [])]));
+      const world = buildEnvironment3D(resolvedEnv, resolvedTod, resolvedWeather, resolvedProp, visualDesc, effectiveTargetObjs);
       worldRef.current = world;
       scene.background = world.skyColor;
-      scene.fog = new THREE.FogExp2(world.fogColor.getHex(), 0.011);
+      const nextCfg = getEnvironmentLightingConfig(resolvedEnv, resolvedTod);
+      scene.fog = new THREE.FogExp2(world.fogColor.getHex(), nextCfg.fogDensity * 0.55);
+      if (rendererRef.current) {
+        rendererRef.current.toneMappingExposure = nextCfg.exposure;
+      }
+      if (hemiLightRef.current) {
+        hemiLightRef.current.color.set(nextCfg.hemiSky);
+        hemiLightRef.current.groundColor.set(nextCfg.hemiGround);
+        hemiLightRef.current.intensity = nextCfg.hemiIntensity;
+      }
+      if (dirLightRef.current) {
+        dirLightRef.current.color.set(nextCfg.sunColor);
+        dirLightRef.current.intensity = nextCfg.sunIntensity * 0.92;
+        dirLightRef.current.position.set(...nextCfg.sunPos);
+      }
+      if (frontFillRef.current) {
+        frontFillRef.current.intensity = Math.max(0.56, nextCfg.hemiIntensity * 0.76);
+      }
+      if (rimLightRef.current) {
+        rimLightRef.current.color.set(nextCfg.rimColor);
+        rimLightRef.current.intensity = nextCfg.rimIntensity;
+      }
       scene.add(world.group);
     }, [environment, timeOfDay, weather, sceneProp, propAction, activeAction, visualDesc, targetObjects]);
 

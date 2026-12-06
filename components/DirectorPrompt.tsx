@@ -43,535 +43,437 @@ import {
 
 const TRIAL_SCRIPT_ENGLISH = `# Title: The Golden Meadow Adventure
 
+## Character Consistency Guide
+
+**Ali – The Adventurer Boy**
+A cheerful young boy with dark hair, a bright blue jacket, and brown explorer boots.
+
+**Sara – The Explorer Girl**
+A bright curious girl with braided brown hair, green explorer coat, and warm brown eyes.
+
 ### Scene 1: Meeting in the Meadow
-**Visual:** Ali and Sara meet in a vibrant green meadow filled with blooming wildflowers and glowing magical butterflies.
+
+**Visual:**
+Ali and Sara meet in a vibrant green meadow filled with blooming wildflowers, tall ancient oak trees, and glowing butterflies drifting above soft grass.
+
+**Lighting & Atmosphere:** Warm golden morning sunlight, soft shadows, colorful Pixar daylight atmosphere.
+
+**Background Animation:** Gentle breeze sways flowers while butterflies circle above the meadow.
+
+**Narrator:** "On a bright spring morning in the Golden Meadow, two friends set off on an unforgettable quest."
+
 **Ali:** "Good morning Sara! What a beautiful day for our exciting adventure!"
-**Sara:** "Good morning Ali! Look at the crystal bridge sparkling in the distance!"
+
+**Sara:** "Good morning Ali! Look at the crystal bridge sparkling beside the river ahead!"
 
 ### Scene 2: Crossing the Crystal Bridge
-**Visual:** Ali and Sara walk across a magical glowing footbridge over a clear sparkling river in the forest.
+
+**Visual:**
+Ali and Sara walk carefully across a magical glowing footbridge over a clear sparkling forest river while birds glide overhead.
+
 **Ali:** "Step carefully Sara, our teamwork will keep us safe and sound!"
-**Sara:** "Together we can explore the whole world! This journey is amazing!"`;
+
+**Sara:** "Together we can explore the whole world! This journey is amazing!"
+
+**Ending:** Hold a joyful wide view of both friends walking into the sunlit forest trail.`;
 
 const TRIAL_SCRIPT_URDU = `# Title: دو دوستوں کا خوبصورت سفر
 
+## Character Consistency Guide
+
+**Ali – The Boy**
+ایک خوش مزاج لڑکا جو نیلی جیکٹ اور براؤن جوتے پہنے ہوئے ہے۔
+
+**Sara – The Girl**
+ایک ذہین اور شوقین لڑکی جو سبز کوٹ اور چوٹی کے ساتھ ہے ہے۔
+
 ### Scene 1: پھولوں کا باغ
-**Visual:** علی اور سارہ صبح کے خوبصورت باغ میں کھڑے ہیں، ہر طرف رنگ برنگے پھول اور پرندے چہچہا رہے ہیں۔
+
+**Visual:**
+علی اور سارہ صبح کے خوبصورت باغ میں کھڑے ہیں، ہر طرف رنگ برنگے پھول کھلے ہیں اور تتلیاں اڑ رہی ہیں۔
+
+**Lighting & Atmosphere:** سنہری صبح کی روشن دھوپ اور خوبصورت قدرتی ماحول۔
+
+**Narrator:** "صبح کے خوبصورت وقت میں دو دوست علی اور سارہ اپنے جادوئی سفر پر روانہ ہوئے۔"
+
 **Ali:** "السلام علیکم سارہ! آج کا دن کتنا خوبصورت ہے، آؤ سیر کرنے چلتے ہیں!"
+
 **Sara:** "وعلیکم السلام علی! دیکھو سامنے کا راستہ کتنا دلکش اور شاندار لگ رہا ہے!"
 
 ### Scene 2: جادوئی پل
-**Visual:** علی اور سارہ ایک چمکتے ہوئے خوبصورت لکڑی کے پل پر سے خوشی خوشی گزر رہے ہیں۔
+
+**Visual:**
+علی اور سارہ ایک چمکتے ہوئے خوبصورت لکڑی کے پل پر سے خوشی خوشی ندی کے اوپر سے گزر رہے ہیں۔
+
 **Ali:** "سارہ تم بالکل مت ڈرو، ہماری دوستی اور ہمت ہر راستہ آسان کر دے گی!"
+
 **Sara:** "ہاں علی! جب ہم ساتھ ہوتے ہیں تو ہر مشکل آسان اور ہر سفر یادگار بن جاتا ہے!"`;
 
 const BLANK_SCREENPLAY_TEMPLATE = `# Title: Your Movie Title
 
-### Scene 1: Scene Heading
-**Visual:** Cinematic 3D Disney Pixar environment, lighting, and stage action description.
-**Character1:** "Spoken line here in quotation marks."
-**Character2:** "Response spoken line here in quotation marks."
+## Character Consistency Guide
 
-### Scene 2: Second Scene Heading
-**Visual:** Second scene 3D setting and background details.
-**Character1:** "Next spoken dialogue line here."
-**Character2:** "Final spoken dialogue line here."`;
+**HeroName – The Species or Role**
+Describe exact hair, fur, eyes, outfit colors, and proportions so the 3D model stays identical in every scene.
 
-const MAGICAL_FOREST_SCRIPT = `# THE SECRET OF THE MAGICAL FOREST
-## Episode 1: The Mysterious Golden Key
+**FriendName – The Species or Role**
+Describe second character appearance, outfit, and friendly traits.
 
-**Genre:** Fantasy, Adventure, Comedy, Mystery  
-**Duration:** 8–10 Minutes  
-**Animation Style:** Colorful cinematic 3D animated cartoon.
+---
 
-### SCENE 1 — THE QUIET VILLAGE
+## Scene 1: Opening Setting
 
-**Visual:** A beautiful village surrounded by green mountains. Birds are singing, flowers are blooming, and villagers are starting their day. The camera slowly moves toward a small house.
+**Visual:**
+Describe the 3D environment, time of day, props, and physical character actions in detail. Visual blocks only drive 3D scenery and movement (zero speech or lip-sync).
 
-**Narrator:**  
-"Far away, beyond the seven mountains, there was a peaceful village called Willow Creek. In this village lived a curious young boy named Leo, who dreamed of discovering something extraordinary."
+**Lighting & Atmosphere:** Warm golden morning sunlight, soft shadows, rich colors.
 
-**Visual:** Leo runs down the stairs carrying a small backpack.
+**Background Animation:** Soft wind moves leaves, river ripples shimmer, and birds glide in the sky.
 
-**Leo:**  
-"Mom! I'm going outside. Today I'm going to find something amazing!"
+**Narrator:** "Off-screen voiceover narration line (no 3D character spawns for Narrator)."
 
-**Mother:**  
-"Leo! Don't forget your breakfast!"
+**HeroName:** "Always put character speech on the SAME line in double quotes!"
 
-**Leo:**  
-"I'll eat when I become a famous explorer!"
+**FriendName:** "Put my spoken dialogue right beside my name on one line too!"
 
-**Mother:**  
-"Famous explorers need breakfast too!"
+---
 
-**Visual:** Leo grabs an apple from the table and runs outside.
+## Scene 2: Pure Visual Action Beat (Optional Silent Scene)
 
-### SCENE 2 — THE OLD MYSTERIOUS TREE
+**Visual:**
+Describe physical actions like HeroName crouching to inspect a glowing crystal and cheering joyfully without spoken dialogue.
 
-**Visual:** Leo walks deep into the forest. Tall trees surround him, colorful butterflies fly around, and sunlight shines through the leaves. Suddenly, he notices a giant ancient tree covered with glowing golden symbols.
+---
 
-**Leo:**  
-"Whoa! I've never seen this tree before!"
+## Scene 3: Happy Ending
 
-**Visual:** Leo slowly approaches the tree and touches one of the glowing symbols. Suddenly, the ground begins to shake.
+**Visual:**
+Both friends celebrate side-by-side on a sunny green hillside beneath a rainbow sky.
 
-**Sound Effect:** BOOOOOOM!
+**HeroName:** "Remember, every journey is better with teamwork!"
 
-**Leo:**  
-"Okay... that definitely wasn't normal!"
+**Narrator:** "And from that day forward, they shared every adventure together."
 
-**Visual:** A golden light appears between the tree roots. Leo moves closer and discovers an ancient golden key.
+**Ending:** Hold wide sunset shot before fading out.`;
 
-**Leo:**  
-"A golden key? I wonder what it opens."
+const MAGICAL_FOREST_SCRIPT = `# Title: The Secret of the Magical Forest
 
-**Visual:** The key suddenly floats into his hand and begins glowing brighter.
+## Character Consistency Guide
 
-**Mysterious Voice:**  
-"At last... the chosen one has arrived."
+**Leo – The Explorer Boy**
+A curious young boy with spiky chestnut brown hair, blue explorer jacket, brown trousers, and small backpack.
 
-**Leo:**  
-"Hello? Who said that?"
+**Spark – The Fox**
+A tiny bright golden fox cub with glowing blue eyes and a fluffy golden-tipped tail.
 
-### SCENE 3 — THE LITTLE GOLDEN FOX
+**Princess Aria – The Princess**
+A mysterious young princess wearing a flowing purple gown with silver braided hair and warm silver eyes.
 
-**Visual:** A little golden fox jumps out from behind a bush. Its eyes glow bright blue, and its fluffy tail shines like gold.
+**Mother – The Woman**
+A kind warm mother wearing a cozy village apron inside Leo's cottage.
 
-**Leo:**  
-"AAAAH! A talking fox!"
+---
 
-**Spark:**  
-"First of all, I am not just a fox. I am a magical guardian!"
+### Scene 1: The Quiet Village
 
-**Leo:**  
-"Okay, Mr. Magical Guardian. Why are you so small?"
+**Visual:**
+A peaceful sunlit village surrounded by tall green mountains. Birds sing in the treetops, flowers bloom beside cobblestone paths, and morning sunlight falls across wooden houses. Leo runs down the porch steps carrying a small explorer backpack.
 
-**Spark:**  
-"Excuse me?! I'm the perfect size!"
+**Lighting & Atmosphere:** Bright golden morning sunlight, warm village colors, playful cinematic energy.
 
-**Leo:**  
-"Hahaha! You look like a walking potato!"
+**Narrator:** "Far away, beyond the seven mountains, there was a peaceful village called Willow Creek where a curious boy named Leo dreamed of adventure."
 
-**Spark:**  
-"Keep laughing, human. I might turn you into one!"
+**Leo:** "Mom! I'm going outside. Today I'm going to find something amazing!"
 
-**Visual:** Spark waves his little paw. Suddenly, Leo's shoes turn into giant bananas.
+**Mother:** "Leo! Don't forget your breakfast!"
 
-**Leo:**  
-"WHAT?! MY SHOES!"
+**Leo:** "I'll eat when I become a famous explorer!"
 
-**Spark:**  
-"Now who's laughing?"
+**Mother:** "Famous explorers need breakfast too!"
 
-**Visual:** Spark starts laughing while Leo looks at his banana shoes in disbelief.
+### Scene 2: The Old Mysterious Tree
 
-**Narrator:**  
-"And just like that, Leo's ordinary day became the beginning of an extraordinary adventure."
+**Visual:**
+Leo walks deep into the sunlit ancient forest surrounded by towering trees and colorful butterflies. Near gleaming tree roots, Leo crouches beside a giant oak etched with golden runes and picks up a glowing ancient golden key.
 
-### SCENE 4 — THE SECRET OF THE GOLDEN KEY
+**Background Animation:** Golden fireflies and glowing particles drift up from the tree roots.
 
-**Visual:** Leo and Spark sit beside a large tree. The golden key floats between them, releasing magical golden particles.
+**Leo:** "Whoa! I've never seen this ancient tree before! A golden key?"
 
-**Leo:**  
-"Tell me something. What is this key?"
+**Narrator:** "The moment Leo lifted the glowing golden key, an ancient whisper echoed across the forest."
 
-**Spark:**  
-"This is the Golden Key. It opens the door to the Lost Kingdom."
+**Leo:** "Hello? Who said that?"
 
-**Leo:**  
-"The Lost Kingdom? Is that a real place?"
+### Scene 3: The Little Golden Fox
 
-**Spark:**  
-"Yes. But something terrible happened there many years ago."
+**Visual:**
+A small golden fox jumps playfully out from behind a leafy green bush, tail shimmering bright gold while sparkling blue butterflies flutter nearby. Leo laughs in amazement as Spark gestures playfully with his paw.
 
-**Leo:**  
-"What happened?"
+**Leo:** "AAAAH! A talking fox!"
 
-**Spark:**  
-"The kingdom was protected by a magical crystal called the Heart of Light. But one night, an evil shadow stole its power."
+**Spark:** "First of all, I am not just a fox. I am a magical guardian!"
 
-**Visual:** A magical hologram appears in the air, showing a beautiful kingdom slowly turning dark.
+**Leo:** "Okay, Mr. Magical Guardian. Why are you so small?"
 
-**Spark:**  
-"Without the crystal, darkness will eventually consume the entire forest."
+**Spark:** "Keep laughing, human, and watch what magic can do!"
 
-**Leo:**  
-"Can we stop it?"
+**Narrator:** "And just like that, Leo's ordinary morning turned into an extraordinary adventure."
 
-**Spark:**  
-"Maybe. But first, we need to find the Lost Kingdom."
+### Scene 4: The Secret of the Golden Key
 
-**Leo:**  
-"Then let's go!"
+**Visual:**
+Leo and Spark sit beside a giant mossy tree while the glowing golden key hovers softly between them, casting golden sparkles across the forest grass.
 
-**Spark:**  
-"Wait! You don't even know how dangerous it is!"
+**Leo:** "Tell me something. What is this key?"
 
-**Leo:**  
-"Well, that's why we need an adventure!"
+**Spark:** "This is the Golden Key. It opens the gate to the Lost Kingdom protected by the Heart of Light crystal."
 
-### SCENE 5 — THE DARK BRIDGE
+**Leo:** "Can we restore it?"
 
-**Visual:** Evening arrives. Leo and Spark reach an old wooden bridge hanging over a deep valley filled with thick fog. The bridge looks broken and dangerous.
+**Spark:** "Maybe! But first we have to find our way across the valley!"
 
-**Leo:**  
-"Umm... are you sure this bridge is safe?"
+### Scene 5: The Dark Canyon Bridge
 
-**Spark:**  
-"Absolutely!"
+**Visual:**
+Evening twilight arrives as Leo and Spark reach an old rope and wooden bridge spanning a misty canyon gorge. The wooden planks sway slightly above rolling fog.
 
-**Visual:** One wooden plank suddenly breaks and falls into the darkness.
+**Lighting & Atmosphere:** Cool sunset indigo twilight, glowing embers and rim highlights along characters.
 
-**Spark:**  
-"Well... mostly safe."
+**Leo:** "Umm... are you sure this bridge is safe?"
 
-**Leo:**  
-"Mostly?!"
+**Spark:** "Mostly safe! Wait—step forward carefully!"
 
-**Visual:** Leo carefully steps onto the bridge. Suddenly, a strange growling sound comes from beneath them.
+**Leo:** "WHOA! Hold on tight, Spark!"
 
-**Sound Effect:** GRRRRRRR...
+### Scene 6: The First Magical Power
 
-**Leo:**  
-"Spark... did you hear that?"
+**Visual:**
+Leo holds the glowing golden key high with both hands as a bright burst of golden shield light radiates around Leo and Spark on the ridge, clearing the dark mist cleanly.
 
-**Spark:**  
-"Don't move."
+**Leo:** "I... I did that?!"
 
-**Visual:** Two enormous red eyes appear in the darkness beneath the bridge.
+**Spark:** "You just awakened the first power of the Golden Key! Nice teamwork!"
 
-**Leo:**  
-"WHAT IS THAT THING?!"
+**Leo:** "That was AWESOME!"
 
-**Spark:**  
-"RUN, LEO! IT'S A SHADOW BEAST!"
+### Scene 7: The Floating Castle
 
-### SCENE 6 — THE FIRST MAGICAL POWER
+**Visual:**
+Under starry moonlight on a mountain summit, Leo and Spark look toward a magnificent castle floating above the clouds with cascading blue waterfalls while Princess Aria approaches beside glowing purple aura sparkles.
 
-**Visual:** The shadow monster jumps toward Leo. Leo slips and almost falls from the bridge.
+**Lighting & Atmosphere:** Crisp silver moonlight, vibrant neon purple magic sparkles, readable character rim illumination.
 
-**Leo:**  
-"SPARK! HELP ME!"
+**Leo:** "Is that... the Lost Kingdom?"
 
-**Spark:**  
-"Hold the key tightly!"
+**Spark:** "Yes. And someone has been waiting for you."
 
-**Visual:** Leo grabs the golden key with both hands. Suddenly, a powerful golden light bursts from it.
+**Princess Aria:** "Give me the Golden Key, Leo—before darkness consumes the kingdom."
 
-**Sound Effect:** WHOOSHHHH!
+**Leo:** "Spark... what's happening?"
 
-**Visual:** A magical golden shield appears around Leo and Spark. The monster crashes into the shield and disappears into black smoke.
+**Narrator:** "But the greatest secret was not hidden inside the Lost Kingdom—it was hidden inside Leo's brave heart."
 
-**Leo:**  
-"I... I did that?"
+**Ending:** Hold wide moonlit shot of Leo, Spark, and Aria facing the floating castle.`;
 
-**Spark:**  
-"You just awakened the first power of the Golden Key!"
+const RAPUNZEL_SCRIPT = `# Title: Rapunzel & Flynn Rider – Moonlight Garden
 
-**Leo:**  
-"That was AWESOME!"
+## Character Consistency Guide
 
-**Spark:**  
-"Yeah, yeah. Try not to destroy the bridge next time."
+**Rapunzel – The Princess**
+A cheerful young princess with very long glowing golden hair woven into flowers, bright green eyes, and a lavender gown.
 
-**Visual:** Leo and Spark laugh together before continuing their journey.
+**Flynn – The Adventurer**
+A charismatic young rogue wearing a teal adventurer tunic, brown leather satchel, and confident smirk.
 
-### SCENE 7 — THE MYSTERIOUS CASTLE
+---
 
-**Visual:** Night falls. Leo and Spark finally reach the top of a mountain. In the distance, they see a magnificent ancient castle floating above the clouds. Blue waterfalls flow from the mountains, and mysterious lights surround the castle.
+### Scene 1: The Royal Garden
 
-**Leo:**  
-"Is that... the Lost Kingdom?"
+**Visual:**
+At golden sunset, a royal stone terrace garden overflows with blooming glowing flowers. Rapunzel paints beside wildflowers as Flynn walks toward her opening a glowing golden treasure box with a crystal floating above.
 
-**Spark:**  
-"Yes. And someone has been waiting for you."
+**Lighting & Atmosphere:** Golden magic sunset light, warm highlights across character faces and flowers.
 
-**Leo:**  
-"Who?"
+**Flynn:** "Rapunzel! Guess what I found today?"
 
-**Visual:** Suddenly, a mysterious young girl appears behind them. She wears a beautiful purple dress, has long silver hair, and her eyes glow silver.
+**Rapunzel:** "Another stolen crown?"
 
-**Princess Aria:**  
-"Give me the Golden Key."
+**Flynn:** "First of all, I prefer the word borrowed. Look at this glowing crystal!"
 
-**Leo:**  
-"Who are you?"
+**Rapunzel:** "Oh no! A beam shot straight into the sky—what did you unlock?"
 
-**Princess Aria:**  
-"I am Princess Aria. And if you don't give me that key..."
+### Scene 2: The Enchanted Moon Forest
 
-**Visual:** The sky suddenly turns black. A huge shadow appears behind the castle.
+**Visual:**
+At night under starry forest light, Rapunzel and Flynn walk beneath a giant ancient tree whose mossy trunk opens into a glowing golden doorway swirling with blue butterflies.
 
-**Princess Aria:**  
-"...the entire kingdom will be destroyed."
+**Rapunzel:** "Flynn, look at that glowing doorway in the ancient tree!"
 
-**Leo:**  
-"Spark... what's happening?"
+**Narrator:** "A gentle golden echo filled the forest clearing as lantern sparks danced around them."
 
-**Visual:** Spark steps backward, looking terrified.
+**Flynn:** "Wonderful—another glowing doorway in a midnight forest. Let's inspect it carefully!"
 
-**Spark:**  
-"Impossible..."
+### Scene 3: Crossing the River Bridge
 
-**Leo:**  
-"What?"
+**Visual:**
+Rapunzel and Flynn cross a shimmering crystal bridge spanning a glowing forest river. When a plank slips, Rapunzel extends her hand and catches Flynn safely while hundreds of glowing butterflies rise around them.
 
-**Spark:**  
-"She's supposed to be dead!"
+**Rapunzel:** "Flynn, grab my hand! Together we can make it across!"
 
-**Visual:** Princess Aria slowly raises her hand. Purple magical energy surrounds her. The golden key begins shaking in Leo's hand.
+**Flynn:** "Completely terrified—but completely saved by teamwork!"
 
-**Narrator:**  
-"But the biggest secret was not hidden inside the Lost Kingdom... it was hidden inside Leo himself."
+### Scene 4: The Glowing Lantern Sky
 
-**Visual:** The screen turns completely black. Two mysterious red eyes appear for a moment.
+**Visual:**
+Back in the moonlit royal flower garden beneath warm rising golden sky lanterns and sparkling blossoms, Rapunzel and Flynn stand happily side-by-side holding hands.
 
-**Sound Effect:** EVIL LAUGHTER...
+**Lighting & Atmosphere:** Warm amber festival lantern glow against deep twilight blue sky.
 
-# END OF EPISODE 1
+**Background Animation:** Hundreds of glowing golden lanterns drift smoothly upward across the horizon.
 
-**NEXT EPISODE: THE PRINCESS'S DARK SECRET**`;
+**Flynn:** "The truth is, every adventure is brighter when I'm with you."
 
-const RAPUNZEL_SCRIPT = `# RAPUNZEL & FLYNN RIDER
-## The Magic of the Moonlight
+**Rapunzel:** "Best moonlight adventure ever!"
 
-### SCENE 1 — THE ROYAL GARDEN
-**Time:** Evening
+**Narrator:** "And that night, Rapunzel and Flynn discovered that the brightest magic was standing beside each other all along."
 
-**Visual:** A beautiful royal garden filled with glowing flowers. Rapunzel is painting a picture of the sunset. Flynn Rider walks toward her carrying a mysterious golden box.
-
-**Flynn:** Rapunzel! Guess what I found today?
-
-**Rapunzel:** Another stolen crown?
-
-**Flynn:** First of all, I prefer the word borrowed.
-
-**Rapunzel:** Flynn!
-
-**Flynn:** Okay, okay. This time, I found something completely different.
-
-**Visual:** Flynn opens the golden box. A tiny glowing crystal floats above it.
-
-**Rapunzel:** Wow! What is that?
-
-**Flynn:** I have absolutely no idea.
-
-**Rapunzel:** You brought something magical into the palace without knowing what it does?
-
-**Flynn:** When you say it like that, it sounds irresponsible.
-
-**Rapunzel:** Flynn!
-
-**Flynn:** But look how beautiful it is!
-
-**Visual:** The crystal suddenly flashes. A magical beam shoots into the sky.
-
-**Rapunzel:** Oh no!
-
-**Flynn:** That's probably not supposed to happen.
-
-### SCENE 2 — THE MAGIC FOREST
-**Time:** Night
-
-**Visual:** Rapunzel and Flynn ride through a beautiful forest on Maximus. Glowing blue butterflies fly around them.
-
-**Rapunzel:** The crystal is leading us somewhere.
-
-**Flynn:** Wonderful. A mysterious glowing object leading us into a dark forest. This is exactly how every terrible adventure begins.
-
-**Rapunzel:** You love adventures!
-
-**Flynn:** I love adventures when they involve treasure and comfortable beds.
-
-**Visual:** They arrive at a giant ancient tree. A glowing doorway appears inside its trunk.
-
-**Rapunzel:** Flynn, look!
-
-**Visual:** The tree opens its eyes. Golden magical lights surround Rapunzel.
-
-**Magic Tree:** The golden princess has returned.
-
-**Rapunzel:** Princess? How do you know who I am?
-
-**Magic Tree:** Your hair carries the power of the moonlight.
-
-**Flynn:** And what about me?
-
-**Magic Tree:** You carry the power of...
-
-**Flynn:** Handsome?
-
-**Magic Tree:** Trouble.
-
-**Flynn:** That's surprisingly accurate.
-
-### SCENE 3 — THE MAGICAL CHALLENGE
-
-**Visual:** The tree creates a floating bridge over a deep magical river.
-
-**Magic Tree:** Only two hearts working together can restore the crystal.
-
-**Rapunzel:** We can do that!
-
-**Flynn:** Absolutely. We are excellent at working together.
-
-**Visual:** Flynn steps onto the bridge. The bridge suddenly disappears beneath his feet.
-
-**Flynn:** I would like to change my answer!
-
-**Rapunzel:** Flynn, grab my hand!
-
-**Visual:** Rapunzel's golden hair glows. She swings her hair around a magical branch and pulls Flynn back to safety.
-
-**Flynn:** You know, I was completely in control of that situation.
-
-**Rapunzel:** Really?
-
-**Flynn:** Completely terrified, but in control.
-
-**Visual:** They reach the center of the bridge. Rapunzel holds the crystal while Flynn places his hand beside hers.
-
-**Rapunzel:** Together?
-
-**Flynn:** Together.
-
-**Visual:** A golden light surrounds them. The crystal becomes brighter and releases hundreds of glowing butterflies.
-
-### SCENE 4 — THE ROMANTIC MOMENT
-
-**Time:** Midnight
-
-**Visual:** The forest transforms into a magical garden. Glowing flowers bloom around Rapunzel and Flynn.
-
-**Rapunzel:** Flynn, this is incredible.
-
-**Flynn:** I have to admit, this adventure was worth it.
-
-**Rapunzel:** Even without treasure?
-
-**Flynn:** Well, I did find something more valuable.
-
-**Rapunzel:** What?
-
-**Flynn:** A very handsome reflection in that magical crystal.
-
-**Rapunzel:** Flynn!
-
-**Visual:** Rapunzel laughs and gently pushes his shoulder.
-
-**Flynn:** Okay, okay. The truth is...
-
-**Visual:** Flynn takes Rapunzel's hand.
-
-**Flynn:** Every adventure is better when I'm with you.
-
-**Rapunzel:** And every adventure becomes more interesting when you stop talking.
-
-**Flynn:** That's probably never going to happen.
-
-**Visual:** They laugh together beneath the glowing moon.
-
-### SCENE 5 — THE HAPPY ENDING
-
-**Visual:** Rapunzel and Flynn return to the royal garden. The crystal floats above them and transforms into a beautiful golden flower.
-
-**Rapunzel:** What should we do with the crystal?
-
-**Flynn:** Keep it somewhere safe.
-
-**Rapunzel:** Where?
-
-**Flynn:** Somewhere nobody can find it.
-
-**Visual:** Flynn looks directly at the camera.
-
-**Flynn:** Especially people who look exactly like me.
-
-**Rapunzel:** Flynn!
-
-**Visual:** Maximus suddenly appears and snatches the crystal.
-
-**Flynn:** Hey! That's mine!
-
-**Visual:** Maximus runs away. Pascal sits on Rapunzel's shoulder and laughs.
-
-**Rapunzel:** I think Maximus deserves it.
-
-**Flynn:** Great. Even the horse is stealing my treasure now.
-
-**Visual:** Rapunzel and Flynn laugh as golden lanterns rise into the night sky.
-
-**NARRATOR:** And from that night on, Rapunzel and Flynn discovered that the greatest magic in the world wasn't hidden in a crystal...
-
-**Visual:** Rapunzel holds Flynn's hand.
-
-**NARRATOR:** It was the magic of being together.
-
-**FADE OUT.**
-
-**THE END**`;
+**Ending:** Hold wide lantern-lit view as golden lanterns float into the night sky.`;
 
 const FLYNN_TOWER_CLIMB_SCRIPT = `# Title: Flynn Rider Climbs Rapunzel's Tower
 
+## Character Consistency Guide
+
+**Flynn Rider – The Adventurer**
+A daring rogue in a teal explorer tunic, brown belt, and boots.
+
+**Rapunzel – The Princess**
+A playful princess with luminous braided golden hair and a lavender fairytale dress.
+
+---
+
 ### Scene 1: The Tower Approach & Climbing Rope
-**Visual:** Flynn Rider throws a rope over Rapunzel's stone tower and climbs up to the high window sill.
+
+**Visual:**
+During sunny morning in a hidden valley, Flynn Rider stands at the base of Rapunzel's tall stone tower, spots her high window arch, and begins climbing up the tower wall beside creeping ivy.
+
+**Lighting & Atmosphere:** Clear bright daylight, soft stone highlights, crisp shadows.
+
 **Flynn Rider:** "Alright tall stone tower, let's see what secrets you're keeping up there!"
+
 **Rapunzel:** "Who is down there, and why are you climbing my tower window?!"
 
 ### Scene 2: Entering the Tower Chamber
-**Visual:** Flynn Rider steps inside the stone tower chamber as Rapunzel holds her glowing golden hair.
+
+**Visual:**
+Inside the bright warm wooden tower balcony, Flynn Rider greets Rapunzel face-to-face as golden sunlight streams over Rapunzel's glowing hair.
+
 **Flynn Rider:** "I'm Flynn Rider, and I must say, the view from up here is fantastic!"
+
 **Rapunzel:** "You must promise to take me to see the floating lanterns!"`;
 
 const LAZY_RABBIT_SCRIPT = `# Title: The Lazy Rabbit – A Lesson About Hard Work
 
+## Character Consistency Guide
+
+**Benny – The Rabbit**
+A cute small fluffy white rabbit with long upright ears with pink inner coloring, bright expressive blue eyes, a pink nose, and a cotton tail.
+
+**Sammy – The Squirrel**
+An energetic small orange-brown squirrel with cream belly, bright brown eyes, fluffy curved tail, and tiny brown acorn pouch.
+
+**Daisy – The Deer**
+A gentle light-brown young deer with cream chest, white spots along her back, and kind brown eyes.
+
+**Oliver – The Turtle**
+An elderly wise green turtle wearing small round spectacles, patterned dark-green dome shell, carrying a woven fruit basket.
+
+---
+
 ### Scene 1: The Beautiful Green Forest
-**Visual:** A beautiful, colorful 3D animated forest filled with tall green trees, blooming flowers, butterflies, and a sparkling river. A cute white rabbit named Benny is sleeping under a large tree. The camera slowly moves closer to Benny as warm sunlight shines on his face.
-**Narrator:** "Once upon a time, in a beautiful forest, there lived a little rabbit named Benny. He was cute, funny, and very lazy!"
+
+**Visual:**
+Establish a bright, colorful 3D animated forest on a sunny morning with tall oak trees, colorful wildflowers, and a sparkling river on the left beside smooth rocks. Under the center oak tree, Benny is sleeping peacefully on soft green grass.
+
+**Lighting & Atmosphere:** Warm golden morning sunlight filtering softly through green canopy leaves.
+
+**Background Animation:** Sparkling water ripples shimmer, colorful butterflies flutter among flowers, and tiny birds hop along tree branches.
+
+**Narrator:** "Once upon a time, in a beautiful green forest, there lived a little white rabbit named Benny who was cute, funny, and very lazy!"
+
 **Benny:** "Five more minutes! I don't want to wake up!"
 
 ### Scene 2: Benny Refuses to Work
-**Visual:** Benny wakes up and stretches his arms. Nearby, a hardworking squirrel is collecting nuts, while a little deer is gathering fresh fruits. Benny watches them from under the tree and laughs. The camera pans from the busy animals to Benny relaxing on the grass.
-**Squirrel:** "Good morning, Benny! Come and help us collect food for winter!"
-**Benny:** "Oh, no! I'm too tired. I'll do it tomorrow!"
-**Deer:** "But winter is coming soon, Benny!"
-**Benny:** "Don't worry! There is plenty of time!"
+
+**Visual:**
+Benny slowly wakes up, stretches his front paws beneath the oak tree, and sits relaxing on the grass while Sammy the squirrel runs collecting acorns nearby and Daisy the deer gathers fresh berries.
+
+**Squirrel:** "Good morning, Benny! Come help us collect food before winter!"
+
+**Benny:** "Oh no, I'm too tired! I'll work tomorrow!"
+
+**Deer:** "Winter is arriving soon, Benny!"
+
+**Benny:** "Don't worry! There's still plenty of time!"
 
 ### Scene 3: The Wise Old Turtle
-**Visual:** An old green turtle slowly walks toward Benny, carrying a small basket of fruits. The camera focuses on the turtle's kind face and then moves toward Benny, who is eating a juicy carrot.
-**Turtle:** "Benny, my little friend, remember that hard work today brings happiness tomorrow."
-**Benny:** "Why work so hard? I just want to play and sleep!"
-**Turtle:** "One day, you will understand the importance of hard work."
 
-### Scene 4: Winter Arrives
-**Visual:** The beautiful forest slowly transforms into a snowy winter wonderland. Snowflakes fall from the sky, trees become covered in white snow, and the river begins to freeze. Animals return to their warm homes with food supplies. Benny stands outside his empty little home, shivering in the cold.
-**Benny:** "Oh no! It's freezing! And I don't have any food!"
-**Benny:** "I should have collected food when everyone else was working!"
+**Visual:**
+Oliver the elderly turtle slowly walks along the sunny meadow path carrying his woven fruit basket while Benny munches an orange carrot nearby.
 
-### Scene 5: Benny Asks for Help
-**Visual:** Benny walks through the snowy forest, looking tired and hungry. He sees the squirrel sitting inside a cozy wooden house with plenty of nuts. Warm golden light shines through the window. Benny knocks gently on the door.
-**Benny:** "Hello, Squirrel! Can you please help me? I'm very hungry!"
-**Squirrel:** "Of course, Benny! Come inside. You can share our food."
-**Benny:** "Thank you so much! I'm sorry I didn't listen to you."
+**Turtle:** "Remember, Benny—hard work today brings warmth and happiness tomorrow."
 
-### Scene 6: Benny Learns His Lesson
-**Visual:** Benny sits beside the squirrel, deer, and turtle near a warm fireplace. Everyone shares delicious food. The camera slowly moves around the happy friends as they smile and laugh together.
-**Turtle:** "It's never too late to change, Benny. Tomorrow is a new opportunity."
-**Benny:** "You're right! From now on, I promise to work hard and help my friends!"
-**Deer:** "That's wonderful, Benny! We can work together!"
+**Benny:** "Why work so hard when playing and napping feels much easier?"
 
-### Scene 7: A New Beginning
-**Visual:** Spring arrives. The snow melts, colorful flowers bloom, and birds sing in the trees. Benny happily collects carrots, helps the squirrel gather nuts, and plants vegetables with his friends. The camera follows Benny running joyfully through the beautiful forest.
-**Benny:** "Look at me! I'm working hard, and I'm having so much fun!"
-**Squirrel:** "We're proud of you, Benny!"
-**Narrator:** "From that day forward, Benny became one of the hardest-working animals in the forest. He discovered that hard work, friendship, and helping others make life wonderful!"
+**Turtle:** "Soon you will understand why preparation matters."
 
-### Scene 8: The Happy Ending
-**Visual:** Benny and all his forest friends stand together on a beautiful green hill. The golden sunset shines behind them. Everyone smiles and waves toward the camera. The camera slowly zooms out, revealing the magical forest and a beautiful rainbow.
-**Benny:** "Remember, friends! Don't wait until tomorrow to do what you can do today!"
-**Narrator:** "And that is how the lazy rabbit learned an important lesson about hard work!"
-**All Characters:** "Thank you for watching! See you in the next adventure!"`;
+### Scene 4: Snowy Winter Arrives
+
+**Visual:**
+The forest transforms into a crisp snowy winter landscape with snow-covered branches, frozen stream banks, and drifting snowflakes. Alone beside a snow-dusted hollow tree trunk, Benny shivers gently in the cold breeze.
+
+**Benny:** "Oh no, it's freezing! And my cupboard doesn't have any food stored!"
+
+### Scene 5: Cozy Warm Shelter
+
+**Visual:**
+Show the warm wooden cabin interior of Sammy's cozy house during a snowy evening, illuminated by glowing golden orange flames in a crackling stone fireplace while snow drifts outside the small window.
+
+**Lighting & Atmosphere:** Cozy warm amber firelight illuminating Sammy, Daisy, Oliver, and Benny clearly indoors.
+
+**Benny:** "Hello Sammy! Can you help me? I was wrong not to prepare for winter!"
+
+**Squirrel:** "Come warm up by the fireplace, Benny! True friends always share."
+
+### Scene 6: Benny Learns Hard Work
+
+**Visual:**
+Benny, Sammy, Daisy, and Oliver smile and celebrate warmly around the cozy wooden table inside the glowing fireplace cabin.
+
+**Turtle:** "Tomorrow is always a new opportunity to try your best."
+
+**Benny:** "I promise to work hard and help my friends from now on!"
+
+**Deer:** "We make an awesome team together!"
+
+### Scene 7: Spring Blossom Beginning
+
+**Visual:**
+Transition from winter into a bright colorful spring flower meadow as melting streams shimmer and wildflowers bloom beside the oak forest. Benny energetically gathers baskets of carrots beside Sammy and Daisy.
+
+**Benny:** "Working together is way more fun than sleeping all day!"
+
+**Narrator:** "From that day on, Benny became one of the hardest-working friends in the entire forest."
+
+### Scene 8: Sunset Rainbow Finale
+
+**Visual:**
+Benny, Sammy, Daisy, and Oliver stand joyfully side-by-side on a sunny green hillside beneath golden sunset light and a vibrant arching rainbow sky, smiling and waving toward the camera.
+
+**Narrator:** "And that is how the little lazy rabbit learned the value of hard work and true friendship!"
+
+**Benny:** "Never put off tomorrow what we can do happily today!"
+
+**Ending:** Hold wide rainbow hillside celebration frame before fade out.`;
 
 type StoryPreset = {
   id: string;
@@ -747,13 +649,13 @@ export const DirectorPrompt: React.FC = () => {
     const speakerRegex = /(?:^|\n)\s*(?:\*\*)?([A-Za-z0-9_'\s]{2,25}?)(?:\*\*)?\s*:\s*(?:["“']|.*)/g;
     const detected = new Set<string>();
     const reserved = new Set([
-      "visual", "sound effect", "sfx", "scene", "title", "time", "note", "fade", "the end", "narrator", "camera", "action", "shot", "cut"
+      "visual", "sound effect", "sfx", "scene", "title", "time", "note", "fade", "the end", "narrator", "storyteller", "voiceover", "camera", "action", "shot", "cut"
     ]);
 
     let match;
     while ((match = speakerRegex.exec(storyPrompt)) !== null) {
       const rawName = match[1].trim();
-      if (rawName && !reserved.has(rawName.toLowerCase()) && !/^(scene|visual|sound|camera|note)/i.test(rawName)) {
+      if (rawName && !reserved.has(rawName.toLowerCase()) && !/^(scene|visual|sound|camera|note|narrator|storyteller|voiceover)/i.test(rawName)) {
         detected.add(rawName);
       }
     }
@@ -770,17 +672,23 @@ export const DirectorPrompt: React.FC = () => {
     const existingNames = new Set(currentCast.map((c) => c.name.toLowerCase()));
     const newCast: Character[] = [...currentCast];
 
-    const availableModels = characters.filter((c) => !newCast.some((existing) => existing.id === c.id));
+    const storyHasProfessorHoot = /\bprofessor\s+hoot\b/i.test(storyPrompt);
+    const nonNarratorPool = characters.filter(
+      (c) => storyHasProfessorHoot || (c.id !== "char_narrator_owl" && !/\b(narrator|storyteller|voiceover)\b/i.test(c.name || ""))
+    );
+    const availableModels = nonNarratorPool.filter((c) => !newCast.some((existing) => existing.id === c.id));
     let modelIdx = 0;
 
     detected.forEach((speakerName) => {
       if (!existingNames.has(speakerName.toLowerCase())) {
+        const spkLow = speakerName.toLowerCase();
+        const allowHoot = spkLow.includes("professor hoot");
         const matchedModel = characters.find(
           (c) =>
-            c.name.toLowerCase().includes(speakerName.toLowerCase()) ||
-            speakerName.toLowerCase().includes(c.name.toLowerCase())
+            (allowHoot || c.id !== "char_narrator_owl") &&
+            (c.name.toLowerCase().includes(spkLow) || spkLow.includes(c.name.toLowerCase()))
         );
-        const chosenModel = matchedModel || (availableModels[modelIdx % (availableModels.length || 1)] || characters[0]);
+        const chosenModel = matchedModel || (availableModels[modelIdx % (availableModels.length || 1)] || nonNarratorPool[0] || characters[0]);
         modelIdx++;
 
         if (chosenModel) {
@@ -1459,21 +1367,24 @@ export const DirectorPrompt: React.FC = () => {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
               <div className="p-3 rounded-lg bg-slate-900/80 border border-slate-800 space-y-1.5 font-mono text-[11px]">
-                <div className="text-amber-400 font-bold font-sans text-xs">Standard Syntax Pattern:</div>
-                <div className="text-slate-400"># Title: &lt;Movie Title&gt; <span className="text-slate-500 font-sans">(Never spoken aloud)</span></div>
-                <div className="text-slate-400">### Scene 1: &lt;Scene Name&gt; <span className="text-slate-500 font-sans">(Scene header)</span></div>
-                <div className="text-cyan-300">**Visual:** &lt;3D environment &amp; camera action description&gt;</div>
-                <div className="text-emerald-300">**Ali:** &quot;Today the sun shines bright!&quot; <span className="text-slate-500 font-sans">(Voiced)</span></div>
-                <div className="text-purple-300">**Sara:** &quot;Good morning! Let&#39;s explore together!&quot; <span className="text-slate-500 font-sans">(Voiced)</span></div>
+                <div className="text-amber-400 font-bold font-sans text-xs">Exact Screenplay Structure:</div>
+                <div className="text-slate-400"># Title: &lt;Movie Title&gt; <span className="text-slate-500 font-sans">(Never spoken)</span></div>
+                <div className="text-amber-300">## Character Consistency Guide</div>
+                <div className="text-slate-300">**Benny – The Rabbit** <span className="text-slate-500 font-sans">(Species &amp; appearance)</span></div>
+                <div className="text-slate-400">### Scene 1: &lt;Scene Title&gt;</div>
+                <div className="text-cyan-300">**Visual:** &lt;3D setting, props &amp; character actions&gt;</div>
+                <div className="text-sky-300">**Lighting &amp; Atmosphere:** &lt;Sunlight, shadows, mood&gt;</div>
+                <div className="text-indigo-300">**Narrator:** &quot;Off-screen voice only — zero 3D rig&quot;</div>
+                <div className="text-emerald-300">**Benny:** &quot;Dialogue MUST stay on one line!&quot;</div>
               </div>
 
               <div className="space-y-1.5 text-[11px] text-slate-300 font-sans leading-relaxed">
-                <div className="font-bold text-cyan-300">Key Rules for Best Quality:</div>
+                <div className="font-bold text-cyan-300">Critical Studio Rules:</div>
                 <ul className="list-disc pl-4 space-y-1 text-slate-400">
-                  <li><strong className="text-white">Title &amp; Scene Headers:</strong> Video titles and scene headers are purely production metadata and are <strong className="text-emerald-400">never read aloud</strong> by character voices.</li>
-                  <li><strong className="text-white">Character Dialogue:</strong> Put spoken dialogue in quotation marks (e.g. <code className="text-cyan-300">**Name:** &quot;Speech&quot;</code>). The speaker&#39;s name is assigned to their 3D model with matching lip-sync.</li>
-                  <li><strong className="text-white">Visual Environments:</strong> Include vivid descriptions in <code className="text-cyan-300">**Visual:**</code> to guide the 3D Disney/Pixar environment renderer (meadows, bridges, castles, lighting).</li>
-                  <li><strong className="text-white">Urdu Support:</strong> In Urdu mode, you can write in Urdu script or English; dialogue will speak in natural Pakistani Urdu neural voices.</li>
+                  <li><strong className="text-white">Same-Line Dialogue:</strong> Always place spoken text on the exact same line after <code className="text-cyan-300">**Name:** &quot;Speech&quot;</code>—never put quotes on the next line.</li>
+                  <li><strong className="text-white">Narrator Isolation:</strong> <code className="text-indigo-300">**Narrator:** &quot;...&quot;</code> plays off-screen voiceover with zero 3D Narrator model and zero character lip-sync.</li>
+                  <li><strong className="text-white">Visuals Only Drive 3D:</strong> Multi-paragraph <code className="text-cyan-300">**Visual:**</code>, <code className="text-sky-300">**Lighting &amp; Atmosphere:**</code>, <code className="text-sky-300">**Background Animation:**</code>, and <code className="text-slate-200">**Ending:**</code> generate scenery &amp; actions with zero speech or lip-sync.</li>
+                  <li><strong className="text-white">Character Guide &amp; Silent Beats:</strong> List <code className="text-amber-300">**Name – The Species**</code> at the top to lock 3D rigs, and omit dialogue lines in any scene meant as a pure silent visual shot.</li>
                 </ul>
               </div>
             </div>

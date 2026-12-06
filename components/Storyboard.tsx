@@ -119,15 +119,15 @@ export const Storyboard: React.FC = () => {
       dialogue_lines: [
         {
           dialogue_id: `line_${newIdx}_0`,
-          speaker: "hero",
-          speaker_id: heroChar?.id || "hero",
-          speaker_name: heroChar?.name || "Hero",
+          speaker: "narrator",
+          speaker_id: "narrator",
+          speaker_name: "Narrator",
           text: choice.description,
-          voice_id: heroChar?.voice_id || "en-US-GuyNeural",
-          emotion: "brave",
+          voice_id: useStudioStore.getState().narratorVoiceId || "en-US-ChristopherNeural",
+          emotion: "curious",
           duration_seconds: 5.5,
           subtitle_words: [],
-          lip_sync_target_id: heroChar?.id || "hero",
+          lip_sync_target_id: null,
         },
       ],
     };

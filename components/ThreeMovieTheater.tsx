@@ -40,6 +40,8 @@ import {
   updateCameraMultiStage3D,
   applyStudioEnvironment3D,
   getEnvironmentLightingConfig,
+  resolveVisualDirectives,
+  resolveScenePhaseActions,
   CharacterRig3D,
   World3D,
   resetRigToDefaultPose,
@@ -72,6 +74,54 @@ import {
   Hand,
   Eye,
 } from "lucide-react";
+
+function isVisualOrNarratorSpeechLine(
+  line:
+    | {
+        speaker?: string | null;
+        speaker_id?: string | null;
+        speaker_name?: string | null;
+        character_id?: string | null;
+        lip_sync_target_id?: string | null;
+        text?: string | null;
+      }
+    | null
+    | undefined,
+  scene?: Pick<Scene, "visual_prompt" | "visual_cue"> | null
+): boolean {
+  if (!line) return true;
+  const spkClean = (line.speaker || "").toLowerCase().trim();
+  const spkIdClean = (line.speaker_id || "").toLowerCase().trim();
+  const spkNameClean = (line.speaker_name || "").toLowerCase().trim();
+  const charIdClean = (line.character_id || "").toLowerCase().trim();
+  const lipIdClean = (line.lip_sync_target_id || "").toLowerCase().trim();
+  const txtNorm = (line.text || "").replace(/\s+/g, " ").trim().toLowerCase();
+  const visNorm = `${scene?.visual_cue || ""} ${scene?.visual_prompt || ""}`
+    .replace(/\s+/g, " ")
+    .trim()
+    .toLowerCase();
+
+  return Boolean(
+    !txtNorm ||
+      spkIdClean === "narrator" ||
+      spkIdClean === "all_characters" ||
+      charIdClean === "narrator" ||
+      lipIdClean === "narrator" ||
+      spkClean === "narrator" ||
+      spkClean.includes("narrator") ||
+      spkNameClean.includes("narrator") ||
+      spkNameClean.includes("storyteller") ||
+      spkNameClean.includes("voiceover") ||
+      spkNameClean.includes("visual") ||
+      spkNameClean.includes("background") ||
+      spkNameClean.includes("lighting") ||
+      spkNameClean.includes("camera") ||
+      spkNameClean.includes("director") ||
+      spkNameClean.includes("ending") ||
+      (!line.lip_sync_target_id && !line.character_id) ||
+      (txtNorm.length > 15 && visNorm.includes(txtNorm))
+  );
+}
 
 function computeMouthFromWords(words: SubtitleWord[] | undefined, tCurr: number): number {
   const sample = sampleDialogueVisemeAtTime(words, tCurr);
@@ -554,6 +604,7 @@ export const ThreeMovieTheater: React.FC = () => {
   const worldRef = useRef<World3D | null>(null);
   const hemiLightRef = useRef<THREE.HemisphereLight | null>(null);
   const sunLightRef = useRef<THREE.DirectionalLight | null>(null);
+  const frontFillLightRef = useRef<THREE.DirectionalLight | null>(null);
   const rimLightRef = useRef<THREE.DirectionalLight | null>(null);
   const sunBasePosRef = useRef<[number, number, number]>([6, 10, 6]);
   const audioRef = useRef<HTMLAudioElement | null>(null);
@@ -1193,7 +1244,7 @@ export const ThreeMovieTheater: React.FC = () => {
     // 1. Screen Space Ambient Occlusion (GTAOPass)
     try {
       const gtaoPass = new GTAOPass(scene, camera, w, h);
-      gtaoPass.blendIntensity = 0.85;
+      gtaoPass.blendIntensity = 0.38;
       gtaoPass.enabled = enableGTAORef.current;
       composer.addPass(gtaoPass);
       gtaoPassRef.current = gtaoPass;
@@ -1230,7 +1281,7 @@ export const ThreeMovieTheater: React.FC = () => {
       console.warn("[OutlinePass Theater] Notice:", e);
     }
 
-    const bloomPass = new UnrealBloomPass(new THREE.Vector2(w, h), 0.24, 0.36, 1.02);
+    const bloomPass = new UnrealBloomPass(new THREE.Vector2(w, h), 0.14, 0.32, 1.15);
     composer.addPass(bloomPass);
     bloomPassRef.current = bloomPass;
     const cgPass = createColorGradingShaderPass();
@@ -1259,7 +1310,7 @@ export const ThreeMovieTheater: React.FC = () => {
     scene.add(hemi);
     hemiLightRef.current = hemi;
 
-    const sun = new THREE.DirectionalLight(lCfg.sunColor, lCfg.sunIntensity * 0.56);
+    const sun = new THREE.DirectionalLight(lCfg.sunColor, lCfg.sunIntensity * 0.92);
     sunBasePosRef.current = [...lCfg.sunPos];
     sun.position.set(...lCfg.sunPos);
     sun.castShadow = true;
@@ -1276,8 +1327,9 @@ export const ThreeMovieTheater: React.FC = () => {
     scene.add(sun.target);
     sunLightRef.current = sun;
 
-    const frontFill = new THREE.DirectionalLight("#FFE4E6", 0.40);
-    frontFill.position.set(-2.5, 2.5, 6);
+    const frontFill = new THREE.DirectionalLight("#FFF1F2", Math.max(0.58, lCfg.hemiIntensity * 0.78));
+    frontFill.position.set(-2.2, 2.8, 6.2);
+    frontFillLightRef.current = frontFill;
     scene.add(frontFill);
 
     const rim = new THREE.DirectionalLight(lCfg.rimColor, lCfg.rimIntensity);
@@ -1372,8 +1424,11 @@ export const ThreeMovieTheater: React.FC = () => {
       if (sunLightRef.current) {
         sunBasePosRef.current = [...nextCfg.sunPos];
         sunLightRef.current.color.set(nextCfg.sunColor);
-        sunLightRef.current.intensity = nextCfg.sunIntensity * 0.56;
+        sunLightRef.current.intensity = nextCfg.sunIntensity * 0.92;
         sunLightRef.current.position.set(...nextCfg.sunPos);
+      }
+      if (frontFillLightRef.current) {
+        frontFillLightRef.current.intensity = Math.max(0.58, nextCfg.hemiIntensity * 0.78);
       }
       if (rimLightRef.current) {
         rimLightRef.current.color.set(nextCfg.rimColor);
@@ -1583,12 +1638,28 @@ export const ThreeMovieTheater: React.FC = () => {
         const progress = Math.min(1, Math.max(0, sceneT / dur));
 
         const storeNow = useStudioStore.getState();
-        const env = curScene.environment || "sunny_park";
-        const tod = curScene.time_of_day || "morning";
-        const wth = storeNow.hasCustomVfx ? (storeNow.vfxAtmosphere.activeWeather || "sparkles") : (curScene.weather || "sparkles");
-        const prop = curScene.scene_prop || "";
         const visualDesc = curScene.visual_prompt || curScene.visual_cue || "";
-        const targetObjs = curScene.target_objects || [];
+        const liveDirectives = resolveVisualDirectives(visualDesc, {
+          environment: curScene.environment,
+          timeOfDay: curScene.time_of_day,
+          weather: curScene.weather,
+          heroAction: curScene.action,
+          companionAction: curScene.companion_action,
+          interaction: curScene.interaction,
+          sceneProp: curScene.scene_prop,
+          targetObjects: curScene.target_objects,
+        });
+        const env = liveDirectives.environment;
+        const tod = liveDirectives.timeOfDay;
+        const wth = storeNow.hasCustomVfx ? (storeNow.vfxAtmosphere.activeWeather || "sparkles") : liveDirectives.weather;
+        const prop = liveDirectives.sceneProp || "";
+        const targetObjs = liveDirectives.targetObjects;
+        const livePhaseActions = resolveScenePhaseActions(
+          curScene.action_phases,
+          progress,
+          liveDirectives.heroAction,
+          liveDirectives.companionAction
+        );
         syncLightingAndEnv(env, tod, wth, prop, visualDesc, targetObjs, curScene.terrain_config);
 
         // Pure Dynamic 3D Mode: eliminate static AI image backdrops and render 100% dynamic Three.js environment
@@ -1612,39 +1683,40 @@ export const ThreeMovieTheater: React.FC = () => {
           }
         }
 
-        const isSpeaking = st.playing && Boolean(st.activeLipSyncTargetId || st.activeSpeakerId || (st.activeSpeaker && st.activeSpeaker !== "narrator"));
+        const hasCharacterSpeakerTarget = Boolean(
+          st.activeLipSyncTargetId &&
+          st.activeLipSyncTargetId !== "narrator" &&
+          st.activeLipSyncTargetId !== "all_characters"
+        );
+        const isSpeaking = Boolean(
+          st.playing &&
+          st.activeSpeaker !== "narrator" &&
+          hasCharacterSpeakerTarget
+        );
         const activeSample = isSpeaking
           ? sampleDialogueVisemeAtTime(st.activeWords, lineT)
           : { mouthOpen: 0, viseme: "REST" as VisemeClass };
         const activeMouth = activeSample.mouthOpen;
         const activeViseme = activeSample.viseme;
 
-        const effectiveSpeakerId = st.activeLipSyncTargetId || st.activeSpeakerId || null;
+        const effectiveSpeakerId = isSpeaking ? (st.activeLipSyncTargetId || null) : null;
         let isHeroSpeaker = false;
         let isCompSpeaker = false;
 
-        if (isSpeaking) {
-          if (effectiveSpeakerId) {
-            if (primaryChar && (effectiveSpeakerId === primaryChar.id || effectiveSpeakerId === "hero")) {
-              isHeroSpeaker = true;
-            } else if (companionChar && (effectiveSpeakerId === companionChar.id || effectiveSpeakerId === "companion")) {
-              isCompSpeaker = true;
-            } else {
-              const idLow = effectiveSpeakerId.toLowerCase();
-              const pLow = (primaryChar?.name || "").toLowerCase();
-              const cLow = (companionChar?.name || "").toLowerCase();
-              if (pLow && (idLow.includes(pLow) || pLow.includes(idLow))) {
-                isHeroSpeaker = true;
-              } else if (cLow && (idLow.includes(cLow) || cLow.includes(idLow))) {
-                isCompSpeaker = true;
-              } else if (st.activeSpeaker === "companion") {
-                isCompSpeaker = true;
-              } else {
-                isHeroSpeaker = true;
-              }
-            }
+        if (isSpeaking && effectiveSpeakerId) {
+          if (primaryChar && (effectiveSpeakerId === primaryChar.id || effectiveSpeakerId === "hero")) {
+            isHeroSpeaker = true;
+          } else if (companionChar && (effectiveSpeakerId === companionChar.id || effectiveSpeakerId === "companion")) {
+            isCompSpeaker = true;
           } else {
-            if (st.activeSpeaker === "companion") {
+            const idLow = effectiveSpeakerId.toLowerCase();
+            const pLow = (primaryChar?.name || "").toLowerCase();
+            const cLow = (companionChar?.name || "").toLowerCase();
+            if (pLow && (idLow.includes(pLow) || pLow.includes(idLow))) {
+              isHeroSpeaker = true;
+            } else if (cLow && (idLow.includes(cLow) || cLow.includes(idLow))) {
+              isCompSpeaker = true;
+            } else if (st.activeSpeaker === "companion") {
               isCompSpeaker = true;
             } else if (st.activeSpeaker === "hero") {
               isHeroSpeaker = true;
@@ -1668,13 +1740,9 @@ export const ThreeMovieTheater: React.FC = () => {
             speakerMouthMap[effectiveSpeakerId] = activeMouth;
             speakerVisemeMap[effectiveSpeakerId] = activeViseme;
           }
-          if (st.activeLipSyncTargetId) {
+          if (st.activeLipSyncTargetId && st.activeLipSyncTargetId !== "narrator") {
             speakerMouthMap[st.activeLipSyncTargetId] = activeMouth;
             speakerVisemeMap[st.activeLipSyncTargetId] = activeViseme;
-          }
-          if (st.activeSpeakerId) {
-            speakerMouthMap[st.activeSpeakerId] = activeMouth;
-            speakerVisemeMap[st.activeSpeakerId] = activeViseme;
           }
           if (isHeroSpeaker && primaryChar?.id) {
             speakerMouthMap[primaryChar.id] = activeMouth;
@@ -1716,16 +1784,16 @@ export const ThreeMovieTheater: React.FC = () => {
           animateMultiCharacterStage3D(stageRosterRef.current, worldRef.current, {
             stagePlacements: curScene.stage_placements,
             activeCharacters: curScene.active_characters,
-            activeSpeakerId: st.activeLipSyncTargetId || curScene.active_speaker_id,
+            activeSpeakerId: isSpeaking ? (st.activeLipSyncTargetId || undefined) : undefined,
             speakerMouthMap,
             speakerVisemeMap,
             heroMouth,
             companionMouth: compMouth,
             heroViseme,
             companionViseme: compViseme,
-            interaction: curScene.interaction || "solo",
-            heroAction: curScene.action || "walk",
-            companionAction: curScene.companion_action || curScene.action || "walk",
+            interaction: liveDirectives.interaction || "solo",
+            heroAction: livePhaseActions.heroAction,
+            companionAction: livePhaseActions.companionAction,
             activeSpeaker: duoSpeaker,
             t: sceneT,
             progress,
@@ -1753,9 +1821,9 @@ export const ThreeMovieTheater: React.FC = () => {
           );
         } else {
           animateDuoCharacters3D(rigRef.current, useCompanion ? companionRigRef.current : null, worldRef.current, {
-            interaction: curScene.interaction || (useCompanion ? "walk_and_talk" : "solo"),
-            heroAction: curScene.action || "walk",
-            companionAction: curScene.companion_action || curScene.action || "walk",
+            interaction: liveDirectives.interaction || (useCompanion ? "walk_and_talk" : "solo"),
+            heroAction: livePhaseActions.heroAction,
+            companionAction: livePhaseActions.companionAction,
             activeSpeaker: duoSpeaker,
             heroMouth,
             companionMouth: compMouth,
@@ -2027,13 +2095,7 @@ export const ThreeMovieTheater: React.FC = () => {
           playStateRef.current.lineIdx = li;
           playStateRef.current.lineStartPerf = performance.now();
 
-          const spkClean = (line.speaker || "").toLowerCase().trim();
-          const spkIdClean = (line.speaker_id || "").toLowerCase().trim();
-          const isNarrator =
-            spkIdClean === "narrator" ||
-            spkClean === "narrator" ||
-            spkClean.includes("narrator") ||
-            Boolean(line.speaker_name?.toLowerCase().includes("narrator"));
+          const isNarrator = isVisualOrNarratorSpeechLine(line, sc);
 
           let targetId: string | null = null;
           if (!isNarrator) {
@@ -2051,7 +2113,9 @@ export const ThreeMovieTheater: React.FC = () => {
                   c.name.toLowerCase() === targetName ||
                   c.id.toLowerCase() === targetName ||
                   c.name.toLowerCase().includes(targetName) ||
-                  (targetName.length > 2 && targetName.includes(c.name.toLowerCase().split(" ")[0]))
+                  (targetName.length > 2 && targetName.includes(c.name.toLowerCase().split(" ")[0])) ||
+                  ((c.species || "").toLowerCase() === targetName) ||
+                  ((c.body_type || "").toLowerCase() === targetName)
               );
               if (matchedChar) {
                 targetId = matchedChar.id;
@@ -2060,14 +2124,14 @@ export const ThreeMovieTheater: React.FC = () => {
               } else if (line.speaker === "hero" && primaryChar) {
                 targetId = primaryChar.id;
               } else {
-                targetId = primaryChar?.id || "hero";
+                targetId = null;
               }
             }
           }
 
-          playStateRef.current.activeSpeakerId = line.speaker_id || null;
-          playStateRef.current.activeLipSyncTargetId = targetId;
-          playStateRef.current.activeSpeaker = isNarrator
+          playStateRef.current.activeSpeakerId = isNarrator || !targetId ? null : (line.speaker_id || targetId);
+          playStateRef.current.activeLipSyncTargetId = isNarrator ? null : targetId;
+          playStateRef.current.activeSpeaker = (isNarrator || !targetId)
             ? "narrator"
             : (targetId === companionChar?.id ? "companion" : "hero");
           playStateRef.current.activeWords = line.subtitle_words || [];
@@ -2078,7 +2142,7 @@ export const ThreeMovieTheater: React.FC = () => {
             await new Promise((r) => setTimeout(r, (line.duration_seconds || 3.5) * 1000));
           }
         }
-      } else if (sc.narration_text && sc.narration_text.trim().length > 0) {
+      } else if (sc.narration_text && sc.narration_text.trim().length > 0 && !isVisualOrNarratorSpeechLine({ speaker: "narrator", speaker_id: "narrator", speaker_name: "Narrator", text: sc.narration_text }, sc)) {
         let audioUrl = sc.audio_url;
         let words = sc.subtitle_words || [];
         let dur = sc.duration_seconds || 5.0;
@@ -2278,13 +2342,23 @@ export const ThreeMovieTheater: React.FC = () => {
         const tl = session.scenes_timeline[sIdx];
         setSceneIdx(sIdx);
 
-        const env = sc.environment || "sunny_park";
-        const tod = sc.time_of_day || "morning";
-        const exportStoreVfx = useStudioStore.getState();
-        const wth = exportStoreVfx.hasCustomVfx ? (exportStoreVfx.vfxAtmosphere.activeWeather || "sparkles") : (sc.weather || "sparkles");
-        const prop = sc.scene_prop || "";
         const vDesc = sc.visual_prompt || sc.visual_cue || "";
-        const scTargetObjs = sc.target_objects || [];
+        const expDirectives = resolveVisualDirectives(vDesc, {
+          environment: sc.environment,
+          timeOfDay: sc.time_of_day,
+          weather: sc.weather,
+          heroAction: sc.action,
+          companionAction: sc.companion_action,
+          interaction: sc.interaction,
+          sceneProp: sc.scene_prop,
+          targetObjects: sc.target_objects,
+        });
+        const env = expDirectives.environment;
+        const tod = expDirectives.timeOfDay;
+        const exportStoreVfx = useStudioStore.getState();
+        const wth = exportStoreVfx.hasCustomVfx ? (exportStoreVfx.vfxAtmosphere.activeWeather || "sparkles") : expDirectives.weather;
+        const prop = expDirectives.sceneProp || "";
+        const scTargetObjs = expDirectives.targetObjects;
         const terrainSig = sc.terrain_config ? JSON.stringify(sc.terrain_config) : "";
         const sig = `${env}|${tod}|${wth}|${prop}|${scTargetObjs.join(",")}|${activeFilter}|${vDesc}|${terrainSig}`;
         if (sig !== playStateRef.current.envSignature && threeSceneRef.current) {
@@ -2304,8 +2378,11 @@ export const ThreeMovieTheater: React.FC = () => {
           if (sunLightRef.current) {
             sunBasePosRef.current = [...eCfg.sunPos];
             sunLightRef.current.color.set(eCfg.sunColor);
-            sunLightRef.current.intensity = eCfg.sunIntensity * 0.56;
+            sunLightRef.current.intensity = eCfg.sunIntensity * 0.92;
             sunLightRef.current.position.set(...eCfg.sunPos);
+          }
+          if (frontFillLightRef.current) {
+            frontFillLightRef.current.intensity = Math.max(0.58, eCfg.hemiIntensity * 0.78);
           }
           if (rimLightRef.current) {
             rimLightRef.current.color.set(eCfg.rimColor);
@@ -2366,6 +2443,12 @@ export const ThreeMovieTheater: React.FC = () => {
         for (let f = 0; f < totalFrames; f++) {
           const t = f / fps;
           const progress = f / Math.max(1, totalFrames - 1);
+          const expPhaseActions = resolveScenePhaseActions(
+            sc.action_phases,
+            progress,
+            expDirectives.heroAction,
+            expDirectives.companionAction
+          );
 
           const absFrame = (tl?.start_frame || 0) + f;
           const activeLine = tlLines.find(
@@ -2386,16 +2469,12 @@ export const ThreeMovieTheater: React.FC = () => {
 
           if (activeLine) {
             localT = (absFrame - activeLine.start_frame) / fps;
-            const mSample = sampleDialogueVisemeAtTime(activeLine.subtitle_words, localT);
-            const mVal = computeMouthFromWords(activeLine.subtitle_words, localT);
+            const isNarrator = isVisualOrNarratorSpeechLine(activeLine, sc);
+            const mSample = isNarrator
+              ? { mouthOpen: 0, viseme: "REST" as VisemeClass }
+              : sampleDialogueVisemeAtTime(activeLine.subtitle_words, localT);
+            const mVal = isNarrator ? 0 : computeMouthFromWords(activeLine.subtitle_words, localT);
             const mVis = mSample.viseme;
-            const spkClean = (activeLine.speaker || "").toLowerCase().trim();
-            const spkIdClean = (activeLine.speaker_id || "").toLowerCase().trim();
-            const isNarrator =
-              spkIdClean === "narrator" ||
-              spkClean === "narrator" ||
-              spkClean.includes("narrator") ||
-              Boolean(activeLine.speaker_name?.toLowerCase().includes("narrator"));
 
             if (isNarrator) {
               activeRole = "narrator";
@@ -2416,7 +2495,9 @@ export const ThreeMovieTheater: React.FC = () => {
                     c.name.toLowerCase() === targetName ||
                     c.id.toLowerCase() === targetName ||
                     c.name.toLowerCase().includes(targetName) ||
-                    (targetName.length > 2 && targetName.includes(c.name.toLowerCase().split(" ")[0]))
+                    (targetName.length > 2 && targetName.includes(c.name.toLowerCase().split(" ")[0])) ||
+                    ((c.species || "").toLowerCase() === targetName) ||
+                    ((c.body_type || "").toLowerCase() === targetName)
                 );
                 if (matchedChar) {
                   lipSyncTargetId = matchedChar.id;
@@ -2432,44 +2513,45 @@ export const ThreeMovieTheater: React.FC = () => {
                 }
               }
 
-              if (lipSyncTargetId && mVal > 0) {
-                speakerMouthMap[lipSyncTargetId] = mVal;
-                speakerVisemeMap[lipSyncTargetId] = mVis;
-              }
-              if (activeLine.speaker_id && mVal > 0) {
-                speakerMouthMap[activeLine.speaker_id] = mVal;
-                speakerVisemeMap[activeLine.speaker_id] = mVis;
-              }
-              if (activeLine.lip_sync_target_id && mVal > 0) {
-                speakerMouthMap[activeLine.lip_sync_target_id] = mVal;
-                speakerVisemeMap[activeLine.lip_sync_target_id] = mVis;
-              }
-
-              if (lipSyncTargetId === companionChar?.id || activeLine.speaker === "companion" || (companionChar && activeLine.speaker_id === companionChar.id)) {
-                activeRole = "companion";
-                duoSpeaker = "companion";
-                compMouth = mVal;
-                compViseme = mVis;
-                activeSpeakerName = companionChar?.name || "Co-Star";
-                if (companionChar?.id) {
-                  speakerMouthMap[companionChar.id] = mVal;
-                  speakerVisemeMap[companionChar.id] = mVis;
-                }
-              } else if (lipSyncTargetId === primaryChar?.id || activeLine.speaker === "hero" || (primaryChar && activeLine.speaker_id === primaryChar.id)) {
-                activeRole = "hero";
-                duoSpeaker = "hero";
-                heroMouth = mVal;
-                heroViseme = mVis;
-                activeSpeakerName = primaryChar?.name || activeCharacter.name;
-                if (primaryChar?.id) {
-                  speakerMouthMap[primaryChar.id] = mVal;
-                  speakerVisemeMap[primaryChar.id] = mVis;
-                }
-              } else {
-                activeRole = "companion";
+              if (!lipSyncTargetId) {
+                activeRole = "narrator";
                 duoSpeaker = "none";
-                const cObj = exportPool.find((c) => c.id === lipSyncTargetId);
-                activeSpeakerName = cObj?.name || activeLine.speaker_name || activeLine.speaker;
+              } else {
+                if (lipSyncTargetId && mVal > 0) {
+                  speakerMouthMap[lipSyncTargetId] = mVal;
+                  speakerVisemeMap[lipSyncTargetId] = mVis;
+                }
+                if (activeLine.lip_sync_target_id && mVal > 0) {
+                  speakerMouthMap[activeLine.lip_sync_target_id] = mVal;
+                  speakerVisemeMap[activeLine.lip_sync_target_id] = mVis;
+                }
+
+                if (lipSyncTargetId === companionChar?.id || activeLine.speaker === "companion" || (companionChar && activeLine.speaker_id === companionChar.id)) {
+                  activeRole = "companion";
+                  duoSpeaker = "companion";
+                  compMouth = mVal;
+                  compViseme = mVis;
+                  activeSpeakerName = companionChar?.name || "Co-Star";
+                  if (companionChar?.id) {
+                    speakerMouthMap[companionChar.id] = mVal;
+                    speakerVisemeMap[companionChar.id] = mVis;
+                  }
+                } else if (lipSyncTargetId === primaryChar?.id || activeLine.speaker === "hero" || (primaryChar && activeLine.speaker_id === primaryChar.id)) {
+                  activeRole = "hero";
+                  duoSpeaker = "hero";
+                  heroMouth = mVal;
+                  heroViseme = mVis;
+                  activeSpeakerName = primaryChar?.name || activeCharacter.name;
+                  if (primaryChar?.id) {
+                    speakerMouthMap[primaryChar.id] = mVal;
+                    speakerVisemeMap[primaryChar.id] = mVis;
+                  }
+                } else {
+                  activeRole = "companion";
+                  duoSpeaker = "none";
+                  const cObj = exportPool.find((c) => c.id === lipSyncTargetId);
+                  activeSpeakerName = cObj?.name || activeLine.speaker_name || activeLine.speaker;
+                }
               }
             }
           }
@@ -2487,16 +2569,16 @@ export const ThreeMovieTheater: React.FC = () => {
             animateMultiCharacterStage3D(stageRosterRef.current, worldRef.current, {
               stagePlacements: sc.stage_placements,
               activeCharacters: sc.active_characters,
-              activeSpeakerId: lipSyncTargetId || sc.active_speaker_id,
+              activeSpeakerId: activeRole === "narrator" || !lipSyncTargetId ? undefined : lipSyncTargetId,
               speakerMouthMap,
               speakerVisemeMap,
               heroMouth,
               companionMouth: compMouth,
               heroViseme,
               companionViseme: compViseme,
-              interaction: sc.interaction || "solo",
-              heroAction: sc.action || "walk",
-              companionAction: sc.companion_action || sc.action || "walk",
+              interaction: expDirectives.interaction || "solo",
+              heroAction: expPhaseActions.heroAction,
+              companionAction: expPhaseActions.companionAction,
               activeSpeaker: duoSpeaker,
               t,
               progress,
@@ -2519,9 +2601,9 @@ export const ThreeMovieTheater: React.FC = () => {
             );
           } else {
             animateDuoCharacters3D(rigRef.current, useCompanion ? companionRigRef.current : null, worldRef.current, {
-              interaction: sc.interaction || (useCompanion ? "walk_and_talk" : "solo"),
-              heroAction: sc.action || "walk",
-              companionAction: sc.companion_action || sc.action || "walk",
+              interaction: expDirectives.interaction || (useCompanion ? "walk_and_talk" : "solo"),
+              heroAction: expPhaseActions.heroAction,
+              companionAction: expPhaseActions.companionAction,
               activeSpeaker: duoSpeaker,
               heroMouth,
               companionMouth: compMouth,

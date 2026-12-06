@@ -15,6 +15,7 @@ import { getAssetUrl } from "@/lib/api";
 import { ThreeCharacterCanvas } from "@/components/ThreeCharacterCanvas";
 import { TimelineEditor } from "@/components/TimelineEditor";
 import { resolveSceneCharacters } from "@/lib/sceneCast";
+import { resolveVisualDirectives } from "@/lib/threeCartoonEngine";
 import {
   RefreshCw,
   Camera,
@@ -99,7 +100,7 @@ export const SceneCard: React.FC<SceneCardProps> = ({
   );
 
   const [isPlayingAudio, setIsPlayingAudio] = useState(false);
-  const [activeSpeaker, setActiveSpeaker] = useState<"hero" | "companion" | "narrator">("hero");
+  const [activeSpeaker, setActiveSpeaker] = useState<"hero" | "companion" | "narrator" | "none">("none");
   const [viewLive3D, setViewLive3D] = useState(true);
   const audioElemRef = useRef<HTMLAudioElement | null>(null);
   const cancelledPlayRef = useRef<boolean>(false);
@@ -113,6 +114,7 @@ export const SceneCard: React.FC<SceneCardProps> = ({
       audioElemRef.current.pause();
       audioElemRef.current = null;
     }
+    setActiveSpeaker("none");
     setIsPlayingAudio(false);
   };
 
@@ -128,11 +130,18 @@ export const SceneCard: React.FC<SceneCardProps> = ({
       setIsPlayingAudio(true);
       for (const line of lines) {
         if (cancelledPlayRef.current) break;
+        const spkLow = (line.speaker || "").toLowerCase();
+        const isNarr =
+          spkLow === "narrator" ||
+          spkLow.includes("narrator") ||
+          spkLow.includes("storyteller") ||
+          line.speaker_id === "narrator" ||
+          (!line.lip_sync_target_id && !line.character_id);
         setActiveSpeaker(
-          line.speaker === "companion"
-            ? "companion"
-            : line.speaker === "narrator"
-              ? "narrator"
+          isNarr
+            ? "narrator"
+            : line.speaker === "companion"
+              ? "companion"
               : "hero"
         );
         if (line.audio_url) {
@@ -145,6 +154,7 @@ export const SceneCard: React.FC<SceneCardProps> = ({
           });
         }
       }
+      setActiveSpeaker("none");
       setIsPlayingAudio(false);
       return;
     }
@@ -156,11 +166,20 @@ export const SceneCard: React.FC<SceneCardProps> = ({
 
     const audio = new Audio(getAssetUrl(scene.audio_url));
     audioElemRef.current = audio;
-    setActiveSpeaker("hero");
+    const hasCharacterDialogue = Boolean(
+      lines && lines.some((l) => l.speaker !== "narrator" && (l.lip_sync_target_id || l.character_id))
+    );
+    setActiveSpeaker(hasCharacterDialogue ? "hero" : "narrator");
     setIsPlayingAudio(true);
     audio.play();
-    audio.onended = () => setIsPlayingAudio(false);
-    audio.onerror = () => setIsPlayingAudio(false);
+    audio.onended = () => {
+      setActiveSpeaker("none");
+      setIsPlayingAudio(false);
+    };
+    audio.onerror = () => {
+      setActiveSpeaker("none");
+      setIsPlayingAudio(false);
+    };
   };
 
   return (
@@ -379,9 +398,10 @@ export const SceneCard: React.FC<SceneCardProps> = ({
                   beatTag={scene.beat_tag}
                   heightClass="h-full"
                   showControls={false}
-                  isTalking={isPlayingAudio}
+                  isTalking={isPlayingAudio && activeSpeaker !== "narrator" && activeSpeaker !== "none"}
                   activeSpeaker={activeSpeaker}
                   visualDesc={scene.visual_prompt || scene.visual_cue || ""}
+                  targetObjects={scene.target_objects}
                 />
               </div>
             ) : scene.image_url ? (
@@ -867,7 +887,23 @@ export const SceneCard: React.FC<SceneCardProps> = ({
             <textarea
               rows={3}
               value={scene.visual_prompt}
-              onChange={(e) => updateScene(index, { visual_prompt: e.target.value })}
+              onChange={(e) => {
+                const nextVis = e.target.value;
+                const directives = resolveVisualDirectives(nextVis, {
+                  interaction: scene.interaction,
+                });
+                updateScene(index, {
+                  visual_prompt: nextVis,
+                  visual_cue: nextVis,
+                  environment: directives.environment as EnvironmentType,
+                  time_of_day: directives.timeOfDay as TimeOfDayType,
+                  weather: directives.weather as WeatherType,
+                  action: directives.heroAction as CharacterActionType,
+                  companion_action: directives.companionAction as CharacterActionType,
+                  scene_prop: directives.sceneProp,
+                  target_objects: directives.targetObjects,
+                });
+              }}
               className="w-full bg-slate-950/80 border border-slate-800/80 rounded-xl p-2.5 text-[11px] text-slate-300 focus:outline-none focus:border-indigo-500 resize-none font-mono"
             />
           </div>

@@ -895,7 +895,7 @@ function buildVillageRainbowGroup(): {
   };
 }
 
-// Volumetric Studio God Ray Beam (transparent additive conical light shaft)
+// Volumetric Studio God Ray Beam (soft translucent atmospheric shaft without character washout)
 function createGodRayBeam(
   x: number,
   y: number,
@@ -904,14 +904,14 @@ function createGodRayBeam(
   length: number = 6.5,
   radius: number = 0.65,
   colorHex: string = "#FEF08A",
-  opacity: number = 0.18
+  opacity: number = 0.055
 ): THREE.Mesh {
   const geo = new THREE.CylinderGeometry(radius * 0.22, radius, length, 16, 1, true);
   const mat = new THREE.MeshBasicMaterial({
     color: colorHex,
     transparent: true,
     opacity: opacity,
-    blending: THREE.AdditiveBlending,
+    blending: THREE.NormalBlending,
     side: THREE.DoubleSide,
     depthWrite: false,
   });
@@ -931,7 +931,7 @@ function buildForestForkPathGroup(): {
   group.name = "ForestForkPathGroup";
 
   // Volumetric sunbeam breaking through tree canopy onto the sunlit left path
-  const godRay = createGodRayBeam(-3.8, 3.2, -1.2, -0.38, 7.5, 0.95, "#FEF08A", 0.22);
+  const godRay = createGodRayBeam(-3.8, 3.2, -1.8, -0.38, 7.5, 0.95, "#FEF08A", 0.065);
   group.add(godRay);
 
   // Left path (sunny, bright green grass & blooming golden sunflowers)
@@ -1072,7 +1072,7 @@ function buildMagicalWaterfallGroup(): {
   group.add(waterfallCascadeMesh);
 
   // Volumetric Turquoise & Sunlight Shaft shining over the waterfall mist
-  const waterfallGodRay = createGodRayBeam(0.8, 3.6, -1.8, -0.22, 8.2, 1.25, "#67E8F9", 0.22);
+  const waterfallGodRay = createGodRayBeam(0.8, 3.6, -2.4, -0.22, 8.2, 1.25, "#67E8F9", 0.065);
   group.add(waterfallGodRay);
 
   // Floating foam splash particles at cascade base
@@ -1198,7 +1198,7 @@ function buildSunsetHillGroup(): {
   group.add(sunsetKnollMesh);
 
   // Warm Golden Sunset Volumetric God Ray descending upon knoll plateau
-  const sunsetRay = createGodRayBeam(0.0, 4.2, -1.8, 0.0, 8.8, 1.45, "#F97316", 0.24);
+  const sunsetRay = createGodRayBeam(0.0, 4.2, -2.6, 0.0, 8.8, 1.45, "#F97316", 0.075);
   group.add(sunsetRay);
 
   for (let r = 0; r < 5; r++) {

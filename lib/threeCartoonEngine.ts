@@ -292,167 +292,187 @@ export function getEnvironmentLightingConfig(
 ): SceneLightingConfig {
   let cfg: SceneLightingConfig = {
     sunColor: "#FFF5DB",
-    sunIntensity: 2.35,
-    sunPos: [6, 9.5, 7],
+    sunIntensity: 1.72,
+    sunPos: [4.5, 9.5, 7.5],
     hemiSky: "#E0F2FE",
-    hemiGround: "#334155",
-    hemiIntensity: 1.0,
+    hemiGround: "#64748B",
+    hemiIntensity: 0.85,
     rimColor: "#FEF08A",
-    rimIntensity: 1.45,
-    exposure: 0.96,
-    fogDensity: 0.022,
+    rimIntensity: 1.05,
+    exposure: 1.04,
+    fogDensity: 0.015,
   };
 
   if (timeOfDay === "sunset") {
     cfg = {
-      sunColor: "#FF9F43",
-      sunIntensity: 2.65,
-      sunPos: [8, 5.2, 5.5],
+      sunColor: "#FFAD5A",
+      sunIntensity: 1.65,
+      sunPos: [6.5, 6.2, 6.8],
       hemiSky: "#FDBA74",
-      hemiGround: "#31102F",
-      hemiIntensity: 0.85,
+      hemiGround: "#7C2D12",
+      hemiIntensity: 0.76,
       rimColor: "#F472B6",
-      rimIntensity: 1.65,
-      exposure: 0.98,
-      fogDensity: 0.026,
+      rimIntensity: 1.12,
+      exposure: 1.00,
+      fogDensity: 0.018,
     };
   } else if (timeOfDay === "night" || envType === "lantern_festival" || envType === "cyber_space") {
     cfg = {
-      sunColor: envType === "cyber_space" ? "#67E8F9" : "#93C5FD",
-      sunIntensity: 1.45,
-      sunPos: [-5, 9, 6],
-      hemiSky: "#1E293B",
-      hemiGround: "#0F172A",
-      hemiIntensity: 0.72,
+      sunColor: envType === "cyber_space" ? "#67E8F9" : "#BFDBFE",
+      sunIntensity: 1.38,
+      sunPos: [-3.5, 9.2, 7.0],
+      hemiSky: "#334155",
+      hemiGround: "#1E293B",
+      hemiIntensity: 0.74,
       rimColor: envType === "lantern_festival" ? "#FBBF24" : envType === "cyber_space" ? "#38BDF8" : "#818CF8",
-      rimIntensity: 1.75,
-      exposure: 1.02,
-      fogDensity: 0.028,
+      rimIntensity: 1.15,
+      exposure: 0.96,
+      fogDensity: 0.020,
     };
   }
 
   if (envType === "volcano_island" || envType === "volcanic_cavern" || envType === "prehistoric_island") {
-    cfg.sunColor = "#F97316";
-    cfg.sunIntensity = 2.15;
-    cfg.hemiSky = "#451A03";
-    cfg.hemiGround = "#1C1917";
+    cfg.sunColor = "#FB923C";
+    cfg.sunIntensity = 1.58;
+    cfg.sunPos = [4.5, 9.0, 6.8];
+    cfg.hemiSky = "#7C2D12";
+    cfg.hemiGround = "#292524";
+    cfg.hemiIntensity = 0.75;
     cfg.rimColor = "#FB923C";
-    cfg.rimIntensity = 1.95;
-    cfg.exposure = 1.04;
+    cfg.rimIntensity = 1.18;
+    cfg.exposure = 0.98;
   } else if (envType === "peaceful_village") {
     cfg.sunColor = "#FFFBEB";
-    cfg.sunIntensity = 2.45;
+    cfg.sunIntensity = 1.72;
     cfg.hemiSky = "#BAE6FD";
-    cfg.hemiGround = "#22C55E";
+    cfg.hemiGround = "#4ADE80";
+    cfg.hemiIntensity = 0.84;
     cfg.rimColor = "#FACC15";
-    cfg.rimIntensity = 1.55;
-    cfg.exposure = 1.02;
+    cfg.rimIntensity = 1.02;
+    cfg.exposure = 1.04;
   } else if (envType === "ancient_forest" || envType === "enchanted_forest") {
-    cfg.sunColor = "#FDE047";
-    cfg.sunIntensity = 1.95;
-    cfg.hemiSky = "#4C1D95";
-    cfg.hemiGround = "#064E3B";
+    cfg.sunColor = "#FEF08A";
+    cfg.sunIntensity = 1.56;
+    cfg.sunPos = [4.2, 9.5, 7.2];
+    cfg.hemiSky = "#6D28D9";
+    cfg.hemiGround = "#065F46";
+    cfg.hemiIntensity = 0.80;
     cfg.rimColor = "#FBBF24";
-    cfg.rimIntensity = 1.65;
-    cfg.fogDensity = 0.026;
+    cfg.rimIntensity = 1.08;
+    cfg.exposure = 1.02;
+    cfg.fogDensity = 0.018;
   } else if (envType === "foggy_canyon_bridge") {
-    cfg.sunColor = "#94A3B8";
-    cfg.sunIntensity = 1.20;
-    cfg.hemiSky = "#1E293B";
-    cfg.hemiGround = "#0B0F19";
+    cfg.sunColor = "#CBD5E1";
+    cfg.sunIntensity = 1.36;
+    cfg.sunPos = [3.5, 9.0, 6.8];
+    cfg.hemiSky = "#64748B";
+    cfg.hemiGround = "#1E293B";
+    cfg.hemiIntensity = 0.74;
     cfg.rimColor = "#EF4444";
-    cfg.rimIntensity = 0.95;
-    cfg.fogDensity = 0.038;
+    cfg.rimIntensity = 0.92;
+    cfg.exposure = 0.98;
+    cfg.fogDensity = 0.026;
   } else if (envType === "floating_castle") {
     cfg.sunColor = "#FFFBEB";
-    cfg.sunIntensity = 2.75;
+    cfg.sunIntensity = 1.76;
     cfg.hemiSky = "#C7D2FE";
     cfg.hemiGround = "#4338CA";
+    cfg.hemiIntensity = 0.84;
     cfg.rimColor = "#FDE047";
-    cfg.rimIntensity = 1.25;
-    cfg.fogDensity = 0.016;
+    cfg.rimIntensity = 1.00;
+    cfg.exposure = 1.04;
+    cfg.fogDensity = 0.014;
   } else if (envType === "crystal_cave") {
     cfg.sunColor = "#67E8F9";
-    cfg.sunIntensity = 1.35;
+    cfg.sunIntensity = 1.38;
+    cfg.sunPos = [3.0, 8.8, 6.8];
     cfg.hemiSky = "#38BDF8";
-    cfg.hemiGround = "#020617";
+    cfg.hemiGround = "#0F172A";
+    cfg.hemiIntensity = 0.76;
     cfg.rimColor = "#C084FC";
-    cfg.rimIntensity = 1.35;
-    cfg.fogDensity = 0.030;
+    cfg.rimIntensity = 1.08;
+    cfg.exposure = 0.98;
+    cfg.fogDensity = 0.020;
   } else if (envType === "mountain_vista") {
-    cfg.sunColor = "#FF8A00";
-    cfg.sunIntensity = 2.60;
+    cfg.sunColor = "#FF9F43";
+    cfg.sunIntensity = 1.68;
     cfg.hemiSky = "#FDBA74";
-    cfg.hemiGround = "#451A03";
+    cfg.hemiGround = "#78350F";
+    cfg.hemiIntensity = 0.80;
     cfg.rimColor = "#FB923C";
-    cfg.exposure = 1.05;
+    cfg.exposure = 1.02;
   } else if (envType === "rapunzel_stone_tower") {
     cfg.sunColor = "#FEF08A";
-    cfg.sunIntensity = 2.85;
-    cfg.sunPos = [5, 12, 8];
+    cfg.sunIntensity = 1.74;
+    cfg.sunPos = [5, 11, 8];
     cfg.hemiSky = "#C7D2FE";
-    cfg.hemiGround = "#166534";
+    cfg.hemiGround = "#22C55E";
+    cfg.hemiIntensity = 0.84;
     cfg.rimColor = "#FACC15";
-    cfg.rimIntensity = 1.35;
+    cfg.rimIntensity = 1.02;
     cfg.exposure = 1.04;
-    cfg.fogDensity = 0.018;
+    cfg.fogDensity = 0.014;
   } else if (envType === "ancient_castle") {
     cfg.sunColor = "#E2E8F0";
-    cfg.sunIntensity = 2.15;
-    cfg.sunPos = [-6, 11, 7];
-    cfg.hemiSky = "#475569";
-    cfg.hemiGround = "#1E293B";
+    cfg.sunIntensity = 1.58;
+    cfg.sunPos = [-4.5, 10, 7.5];
+    cfg.hemiSky = "#64748B";
+    cfg.hemiGround = "#334155";
+    cfg.hemiIntensity = 0.78;
     cfg.rimColor = "#F59E0B";
-    cfg.rimIntensity = 1.15;
-    cfg.exposure = 0.98;
-    cfg.fogDensity = 0.024;
+    cfg.rimIntensity = 0.98;
+    cfg.exposure = 1.00;
+    cfg.fogDensity = 0.018;
   } else if (envType === "dark_forest") {
-    cfg.sunColor = "#38BDF8";
-    cfg.sunIntensity = 1.15;
-    cfg.sunPos = [-4, 9, -5];
-    cfg.hemiSky = "#1E1B4B";
-    cfg.hemiGround = "#052E16";
-    cfg.rimColor = "#A855F7";
-    cfg.rimIntensity = 1.25;
-    cfg.exposure = 0.92;
-    cfg.fogDensity = 0.042;
+    cfg.sunColor = "#7DD3FC";
+    cfg.sunIntensity = 1.36;
+    cfg.sunPos = [-3.2, 9.0, 6.8];
+    cfg.hemiSky = "#312E81";
+    cfg.hemiGround = "#14532D";
+    cfg.hemiIntensity = 0.74;
+    cfg.rimColor = "#C084FC";
+    cfg.rimIntensity = 1.08;
+    cfg.exposure = 0.98;
+    cfg.fogDensity = 0.026;
   } else if (envType === "snowy_wonderland") {
-    cfg.sunColor = "#F0F9FF";
-    cfg.sunIntensity = 2.45;
-    cfg.sunPos = [4, 11, 7];
-    cfg.hemiSky = "#BAE6FD";
+    cfg.sunColor = "#F8FAFC";
+    cfg.sunIntensity = 1.52;
+    cfg.sunPos = [4, 10.5, 7.5];
+    cfg.hemiSky = "#E0F2FE";
     cfg.hemiGround = "#CBD5E1";
+    cfg.hemiIntensity = 0.76;
     cfg.rimColor = "#38BDF8";
-    cfg.rimIntensity = 1.35;
-    cfg.exposure = 1.05;
-    cfg.fogDensity = 0.024;
-  } else if (envType === "bedroom_cozy" || envType === "cozy_wooden_cabin") {
-    cfg.sunColor = "#FBBF24";
-    cfg.sunIntensity = 2.65;
-    cfg.sunPos = [3, 8, 5];
-    cfg.hemiSky = "#FDE68A";
-    cfg.hemiGround = "#78350F";
-    cfg.rimColor = "#F97316";
-    cfg.rimIntensity = 1.15;
-    cfg.exposure = 1.02;
+    cfg.rimIntensity = 0.95;
+    cfg.exposure = 0.98;
     cfg.fogDensity = 0.016;
+  } else if (envType === "bedroom_cozy" || envType === "cozy_wooden_cabin") {
+    cfg.sunColor = "#FDE68A";
+    cfg.sunIntensity = 1.66;
+    cfg.sunPos = [3.5, 8.2, 6.2];
+    cfg.hemiSky = "#FEF3C7";
+    cfg.hemiGround = "#92400E";
+    cfg.hemiIntensity = 0.82;
+    cfg.rimColor = "#F97316";
+    cfg.rimIntensity = 0.98;
+    cfg.exposure = 1.02;
+    cfg.fogDensity = 0.012;
   }
 
   if (cinemaFilter === "golden_magic") {
     cfg.sunColor = "#FCD34D";
-    cfg.sunIntensity *= 1.12;
+    cfg.sunIntensity *= 1.06;
     cfg.rimColor = "#FB923C";
-    cfg.exposure += 0.04;
+    cfg.exposure += 0.02;
   } else if (cinemaFilter === "moonlight_noir") {
     cfg.sunColor = "#A5B4FC";
     cfg.hemiSky = "#1E1B4B";
     cfg.rimColor = "#38BDF8";
-    cfg.exposure -= 0.06;
-    cfg.fogDensity += 0.008;
+    cfg.exposure -= 0.04;
+    cfg.fogDensity += 0.006;
   } else if (cinemaFilter === "storybook_soft") {
-    cfg.hemiIntensity += 0.22;
+    cfg.hemiIntensity += 0.12;
     cfg.sunIntensity *= 0.88;
-    cfg.exposure += 0.03;
+    cfg.exposure += 0.02;
   }
 
   return cfg;
@@ -665,47 +685,47 @@ export function applyStudioEnvironment3D(renderer: THREE.WebGLRenderer, scene: T
   try {
     const pmrem = new THREE.PMREMGenerator(renderer);
     const envScene = new THREE.Scene();
-    envScene.background = new THREE.Color("#1E293B");
+    envScene.background = new THREE.Color("#F1F5F9");
 
-    // Rich studio dome gradient with multi-panel softboxes for Pixar eye & clearcoat catchlights
+    // Bright neutral-warm Pixar studio IBL softbox dome so characters look luminous without background sky glare
     const skyDome = new THREE.Mesh(
       new THREE.SphereGeometry(24, 24, 16),
-      new THREE.MeshBasicMaterial({ color: "#475569", side: THREE.BackSide })
+      new THREE.MeshBasicMaterial({ color: "#E2E8F0", side: THREE.BackSide })
     );
     const warmFloorBounce = new THREE.Mesh(
       new THREE.CircleGeometry(18, 24),
-      new THREE.MeshBasicMaterial({ color: "#78350F" })
+      new THREE.MeshBasicMaterial({ color: "#94A3B8" })
     );
     warmFloorBounce.rotation.x = -Math.PI / 2;
     warmFloorBounce.position.y = -6;
 
     // Overhead diffuse softbox canopy
     const overheadSoftbox = new THREE.Mesh(
-      new THREE.PlaneGeometry(16, 10),
-      new THREE.MeshBasicMaterial({ color: "#FFFBEB", side: THREE.DoubleSide })
+      new THREE.PlaneGeometry(14, 9),
+      new THREE.MeshBasicMaterial({ color: "#FFFFFF", side: THREE.DoubleSide })
     );
     overheadSoftbox.position.set(0, 14, 2);
     overheadSoftbox.rotation.x = Math.PI / 2;
 
-    // Warm Golden Key Panel (front-right studio modifier)
+    // Warm Key Panel (front-right studio modifier)
     const warmKeyPanel = new THREE.Mesh(
-      new THREE.PlaneGeometry(9, 7),
-      new THREE.MeshBasicMaterial({ color: "#FEF08A", side: THREE.DoubleSide })
+      new THREE.PlaneGeometry(8, 6),
+      new THREE.MeshBasicMaterial({ color: "#FEF3C7", side: THREE.DoubleSide })
     );
     warmKeyPanel.position.set(10, 8, 9);
     warmKeyPanel.lookAt(0, 1, 0);
 
     // Cool Sky Fill Panel (front-left)
     const coolFillPanel = new THREE.Mesh(
-      new THREE.PlaneGeometry(8, 6),
+      new THREE.PlaneGeometry(7, 5),
       new THREE.MeshBasicMaterial({ color: "#BAE6FD", side: THREE.DoubleSide })
     );
     coolFillPanel.position.set(-10, 5, 7);
     coolFillPanel.lookAt(0, 1, 0);
 
-    // Crisp Aqua Rim Kicker (back-left)
+    // Aqua Rim Kicker (back-left)
     const coolRim = new THREE.Mesh(
-      new THREE.PlaneGeometry(10, 5),
+      new THREE.PlaneGeometry(9, 4),
       new THREE.MeshBasicMaterial({ color: "#38BDF8", side: THREE.DoubleSide })
     );
     coolRim.position.set(-6, 7, -11);
@@ -714,6 +734,9 @@ export function applyStudioEnvironment3D(renderer: THREE.WebGLRenderer, scene: T
     envScene.add(skyDome, warmFloorBounce, overheadSoftbox, warmKeyPanel, coolFillPanel, coolRim);
     const rt = pmrem.fromScene(envScene, 0.035);
     scene.environment = rt.texture;
+    if ("environmentIntensity" in scene) {
+      (scene as any).environmentIntensity = 0.72;
+    }
     pmrem.dispose();
   } catch {
     // Fallback cleanly if WebGL context does not support PMREM
@@ -827,28 +850,29 @@ export function createVolumetricLightBeams(
 ): THREE.Group {
   const group = new THREE.Group();
   group.name = "volumetric_god_rays";
+  group.userData.vfxIntensity = Math.min(0.45, intensity);
 
-  const beamGeo = new THREE.CylinderGeometry(0.35, 2.8, 14, 16, 1, true);
-  beamGeo.translate(0, -7, 0);
+  const beamGeo = new THREE.CylinderGeometry(0.32, 2.1, 13, 16, 1, true);
+  beamGeo.translate(0, -6.5, 0);
 
+  // Subtle background atmospheric scattering without AdditiveBlending washout over foreground characters
   const beamMat = new THREE.MeshBasicMaterial({
     color: sunColor,
     transparent: true,
-    opacity: 0.10 * intensity,
-    blending: THREE.AdditiveBlending,
+    opacity: 0.025 * intensity,
+    blending: THREE.NormalBlending,
     side: THREE.DoubleSide,
     depthWrite: false,
   });
 
   const angles = [
-    { x: -0.25, z: 0.12, rotZ: 0.18, rotX: 0.05 },
-    { x: 0.35, z: -0.18, rotZ: -0.14, rotX: -0.06 },
-    { x: -0.08, z: 0.32, rotZ: 0.24, rotX: 0.10 },
+    { x: -1.1, z: -1.4, rotZ: 0.22, rotX: 0.06 },
+    { x: 1.2, z: -1.6, rotZ: -0.18, rotX: -0.05 },
   ];
 
   angles.forEach((cfg, i) => {
     const beam = new THREE.Mesh(beamGeo, beamMat.clone());
-    beam.position.set(cfg.x * 4.5, 9.5, cfg.z * 4.5);
+    beam.position.set(cfg.x * 4.5, 9.5, cfg.z * 4.5 - 3.5);
     beam.rotation.z = cfg.rotZ;
     beam.rotation.x = cfg.rotX;
     beam.rotation.y = (i * Math.PI) / 3;
@@ -3369,6 +3393,255 @@ export function buildCartoonCharacter3D(char?: Partial<Character> | null): Chara
   };
 }
 
+export interface VisualDirectives {
+  environment: string;
+  timeOfDay: string;
+  weather: string;
+  heroAction: string;
+  companionAction: string;
+  interaction: string;
+  sceneProp?: string;
+  targetObjects: string[];
+  hasMotionCue: boolean;
+  scrollSpeed: number;
+}
+
+function inferActionFromVisualClause(clause: string, fallback: string = "walk"): string {
+  const c = clause.toLowerCase();
+  if (/\b(sleep|sleeping|asleep|nap|napping)\b/.test(c)) return "sleep_bed";
+  if (/\b(wake|wakes|waking|opens?\s+(?:his|her|their)\s+eyes|yawn)\b/.test(c)) return "wake_up";
+  if (/\b(stretch|stretches|stretching)\b/.test(c)) return "stretch_paws";
+  if (/\b(push|pushes|pushing|heave|shove|lift|lifts|freeing)\b/.test(c)) return "push_branch";
+  if (/\b(crouch|crouches|crouching|sneak|sneaks|sneaking|tiptoe|creep|creeping|cautious)\b/.test(c)) return "cautious_approach";
+  if (/\b(bench|sitting\s+on\s+bench|sits?\s+together)\b/.test(c)) return "sit_bench";
+  if (/\b(slide|sliding\s+down|playground)\b/.test(c)) return "play_slide";
+  if (/\b(bridge|crosses?\s+the\s+bridge|crossing)\b/.test(c)) return "bridge_cross";
+  if (/\b(lantern|holding\s+a?\s*lantern)\b/.test(c)) return "hold_lantern";
+  if (/\b(balcony|gazing\s+at\s+stars)\b/.test(c)) return "balcony_gaze";
+  if (/\b(gallop|riding|maximus)\b/.test(c)) return "ride_horse";
+  if (/\b(fly|flies|flying|soar|soars|soaring|flap|flaps|flapping|hover|hovering)\b/.test(c)) return "fly";
+  if (/\b(run|runs|running|sprint|sprints|dash|dashes|dashing|chase|chases|chasing|race|racing)\b/.test(c)) return "run";
+  if (/\b(jump|jumps|jumping|leap|leaps|hop|hops|bounce)\b/.test(c)) return "jump";
+  if (/\b(dance|dances|dancing|twirl|spin)\b/.test(c)) return "celebrate";
+  if (/\b(celebrat|cheer|cheers|cheering|rejoic|victory)\b/.test(c)) return "celebrate";
+  if (/\b(wave|waves|waving|greet|greets)\b/.test(c)) return "wave";
+  if (/\b(hold\s+hands|holding\s+hands)\b/.test(c)) return "hold_hands";
+  if (/\b(explor|inspect|inspects|search|look\s+around|discover|gaze|wanders?)\b/.test(c)) return "explore";
+  if (/\b(walk|walks|walking|stroll|strolling|march|marching|hike|hiking|journey|trail|path)\b/.test(c)) return "walk";
+  if (/\b(talk|talks|talking|speak|speaks|whisper|discuss|chat)\b/.test(c)) return "talk";
+  return fallback;
+}
+
+export function resolveVisualDirectives(
+  visualDesc: string = "",
+  defaults: {
+    environment?: string;
+    timeOfDay?: string;
+    weather?: string;
+    heroAction?: string;
+    companionAction?: string;
+    interaction?: string;
+    sceneProp?: string;
+    targetObjects?: string[];
+  } = {}
+): VisualDirectives {
+  const v = (visualDesc || "").trim();
+  const vLow = v.toLowerCase();
+
+  // 1. Visual-first environment inference (respecting indoor cozy interiors and directional seasonal transitions)
+  let environment = defaults.environment || "sunny_park";
+  let inferredSceneProp = defaults.sceneProp;
+  if (vLow) {
+    const isIndoorCozy =
+      vLow.includes("interior of") ||
+      vLow.includes("inside the house") ||
+      vLow.includes("cozy wooden house") ||
+      vLow.includes("stone fireplace") ||
+      vLow.includes("fireplace flames");
+    const isSpringMelting =
+      vLow.includes("into spring") ||
+      vLow.includes("snow gradually melting") ||
+      vLow.includes("melting snow") ||
+      (vLow.includes("spring") && (vLow.includes("flower") || vLow.includes("garden")));
+
+    if (isIndoorCozy && !inferredSceneProp) {
+      inferredSceneProp = "warm_fireplace_feast";
+    } else if (vLow.includes("garden") && vLow.includes("vegetable") && !inferredSceneProp) {
+      inferredSceneProp = "spring_carrot_garden";
+    }
+
+    const inferredEnv =
+      (vLow.includes("volcano") || vLow.includes("lava") || vLow.includes("magma")) ? "volcano_island"
+      : isIndoorCozy ? "bedroom_cozy"
+      : isSpringMelting ? "flower_meadow"
+      : (vLow.includes("waterfall") && vLow.includes("rainbow")) ? "magical_waterfall"
+      : vLow.includes("waterfall") ? "magical_waterfall"
+      : (vLow.includes("desert") || vLow.includes("sand dune") || vLow.includes("dunes")) ? "desert_dunes"
+      : (vLow.includes("snow") || vLow.includes("blizzard") || vLow.includes("frozen") || vLow.includes("ice cave")) ? "snowy_wonderland"
+      : (vLow.includes("underwater") || vLow.includes("ocean") || vLow.includes("coral reef") || vLow.includes("deep sea")) ? "underwater_kingdom"
+      : (vLow.includes("crystal cave") || vLow.includes("cavern")) ? "crystal_cave"
+      : (vLow.includes("floating castle") || vLow.includes("cloud citadel")) ? "floating_castle"
+      : (vLow.includes("castle") || vLow.includes("palace") || vLow.includes("throne")) ? "magical_castle"
+      : (vLow.includes("lantern festival") || vLow.includes("floating lanterns")) ? "lantern_festival"
+      : (vLow.includes("flower meadow") || vLow.includes("wildflower") || vLow.includes("rainbow")) ? "flower_meadow"
+      : vLow.includes("sunset hill") ? "sunset_hill"
+      : (vLow.includes("dark forest") || vLow.includes("spooky forest") || vLow.includes("shadowy woods")) ? "dark_forest"
+      : (vLow.includes("canyon") && vLow.includes("bridge")) ? "foggy_canyon_bridge"
+      : (vLow.includes("mountain") || vLow.includes("cliff") || vLow.includes("peak")) ? "mountain_vista"
+      : (vLow.includes("village") || vLow.includes("cottage") || vLow.includes("town")) ? "peaceful_village"
+      : (vLow.includes("alien") || vLow.includes("outer space") || vLow.includes("spaceship") || vLow.includes("planet")) ? "alien_planet"
+      : (vLow.includes("bedroom") || vLow.includes("cozy bed") || vLow.includes("cabin")) ? "bedroom_cozy"
+      : (vLow.includes("playground") || vLow.includes("slide")) ? "playground_park"
+      : (vLow.includes("bridge") || vLow.includes("river")) ? "temple_bridge"
+      : (vLow.includes("forest") || vLow.includes("woods") || vLow.includes("jungle")) ? "enchanted_forest"
+      : "";
+
+    const isGenericDefault = !defaults.environment || defaults.environment === "sunny_park" || defaults.environment === "ancient_forest";
+    if (inferredEnv && (isGenericDefault || inferredEnv !== "enchanted_forest")) {
+      environment = inferredEnv;
+    }
+  }
+
+  // 2. Time of day from visual
+  let timeOfDay = defaults.timeOfDay || "morning";
+  if (/\b(night|midnight|moonlight|starlight|starry|under the stars)\b/.test(vLow)) {
+    timeOfDay = "night";
+  } else if (/\b(sunset|dusk|golden hour|twilight|evening sky|amber sky)\b/.test(vLow)) {
+    timeOfDay = "sunset";
+  } else if (/\b(sunrise|morning|dawn|daylight)\b/.test(vLow)) {
+    timeOfDay = "morning";
+  }
+
+  // 3. Weather / atmospheric particles from visual
+  let weather = defaults.weather || "sparkles";
+  if (/\b(rain|rainy|raining|storm|downpour|thunder)\b/.test(vLow)) {
+    weather = "rain";
+  } else if (/\b(snow|snowing|snowfall|blizzard|frost)\b/.test(vLow)) {
+    weather = "snow";
+  } else if (/butterfl/.test(vLow)) {
+    weather = "butterflies";
+  } else if (/firefl/.test(vLow)) {
+    weather = "fireflies";
+  } else if (/\blanterns?\b/.test(vLow)) {
+    weather = "lanterns";
+  } else if (/\bbubbles?\b/.test(vLow) || environment === "underwater_kingdom" || environment === "deep_ocean") {
+    weather = "bubbles";
+  } else if (/\b(confetti|festival|party)\b/.test(vLow)) {
+    weather = "confetti";
+  }
+
+  // 4. Multi-clause per-actor action resolution from collected visual
+  const clauses = v
+    ? v.split(/\bwhile\b|\bmeanwhile\b|\band then\b|[,;]/i).map((s) => s.trim()).filter(Boolean)
+    : [];
+  const primaryClause = clauses[0] || v;
+  const secondaryClause = clauses.length > 1 ? clauses.slice(1).join(" ") : v;
+
+  const visHeroAction = v ? inferActionFromVisualClause(primaryClause, "") || inferActionFromVisualClause(v, "") : "";
+  const visCompAction = v ? inferActionFromVisualClause(secondaryClause, "") : "";
+
+  const isGenericHero = !defaults.heroAction || defaults.heroAction === "idle" || defaults.heroAction === "talk" || defaults.heroAction === "walk";
+  const heroAction = (visHeroAction && (isGenericHero || (visHeroAction !== "talk" && visHeroAction !== "walk")))
+    ? visHeroAction
+    : (defaults.heroAction || "walk");
+
+  const isGenericComp = !defaults.companionAction || defaults.companionAction === "idle" || defaults.companionAction === "talk" || defaults.companionAction === "walk";
+  let companionAction = defaults.companionAction || heroAction;
+  if (visCompAction && (isGenericComp || visCompAction !== "walk")) {
+    companionAction = visCompAction;
+  } else if (companionAction === "idle" && (heroAction === "walk" || heroAction === "run" || heroAction === "explore")) {
+    companionAction = heroAction;
+  }
+
+  // 5. Interaction mode derived from resolved actions
+  let interaction = defaults.interaction || "walk_and_talk";
+  if (interaction !== "solo") {
+    if (heroAction === "hold_hands") interaction = "hold_hands";
+    else if (heroAction === "bridge_cross") interaction = "bridge_cross";
+    else if (heroAction === "sit_bench") interaction = "sit_bench";
+    else if (heroAction === "play_slide") interaction = "play_slide";
+    else if (heroAction === "sleep_bed") interaction = "sleep_bed";
+    else if (heroAction === "run" || companionAction === "run") interaction = "chase_play";
+    else if (heroAction === "celebrate" && companionAction === "celebrate") interaction = "celebrate_together";
+    else if (heroAction === "walk" || heroAction === "explore" || companionAction === "walk" || companionAction === "explore") {
+      interaction = "walk_and_talk";
+    }
+  }
+
+  // 6. Novel objects & props from visual
+  const targetObjects = [...(defaults.targetObjects || [])];
+  const addTarget = (id: string) => {
+    if (!targetObjects.includes(id)) targetObjects.push(id);
+  };
+  if (/mushroom|shroom|fungus/.test(vLow)) addTarget("giant_mushroom");
+  if (/fountain|pearl/.test(vLow)) addTarget("pearl_fountain");
+  if (/\btower\b|spire/.test(vLow)) addTarget("ancient_tower");
+  if (/crystal|shrine/.test(vLow)) addTarget("moon_crystal");
+  if (/ufo|flying saucer|spaceship/.test(vLow)) addTarget("flying_saucer");
+  if (/portal|vortex|gateway/.test(vLow)) addTarget("magic_portal");
+  if (/skeleton|fossil|bones/.test(vLow)) addTarget("dinosaur_skeleton");
+  if (/campfire|bonfire|fire\s*pit/.test(vLow)) addTarget("campfire");
+  if (/treasure chest|golden chest/.test(vLow)) addTarget("treasure_chest");
+  if (/statue|monument/.test(vLow)) addTarget("ancient_statue");
+  if (/fallen\s+log|fallen\s+branch/.test(vLow)) addTarget("fallen_branch");
+
+  const sceneProp = inferredSceneProp || (vLow.includes("bench") ? "bench" : vLow.includes("slide") ? "slide" : vLow.includes("rainbow") ? "rainbow_hill" : undefined);
+
+  const locomotionSet = new Set(["walk", "run", "explore", "bridge_cross", "fly", "jump", "celebrate", "push_branch", "cautious_approach", "stretch_paws", "ride_horse"]);
+  const hasMotionCue =
+    locomotionSet.has(heroAction) ||
+    locomotionSet.has(companionAction) ||
+    /\b(walk|run|sprint|fly|soar|swim|flow|stream|river|wind|breeze|drift|chase|explore|travel|journey|cross|move|dance|jump|bounce)\b/.test(vLow);
+
+  const scrollSpeed =
+    heroAction === "run" || companionAction === "run" ? 1.4
+    : heroAction === "fly" || companionAction === "fly" ? 1.2
+    : heroAction === "walk" || heroAction === "explore" || heroAction === "bridge_cross" || companionAction === "walk" ? 0.70
+    : hasMotionCue ? 0.35
+    : 0;
+
+  return {
+    environment,
+    timeOfDay,
+    weather,
+    heroAction,
+    companionAction,
+    interaction,
+    sceneProp,
+    targetObjects: targetObjects.slice(0, 4),
+    hasMotionCue,
+    scrollSpeed,
+  };
+}
+
+export function resolveScenePhaseActions(
+  actionPhases: { actor_id?: string; action?: string; start_progress?: number; end_progress?: number }[] | undefined,
+  progress: number,
+  fallbackHeroAction: string,
+  fallbackCompanionAction: string
+): { heroAction: string; companionAction: string } {
+  if (!actionPhases || actionPhases.length === 0) {
+    return { heroAction: fallbackHeroAction, companionAction: fallbackCompanionAction };
+  }
+  const p = Math.max(0, Math.min(1, progress));
+  let heroAction = fallbackHeroAction;
+  let companionAction = fallbackCompanionAction;
+
+  const activePhases = actionPhases.filter(
+    (ph) => p >= (ph.start_progress ?? 0) && p <= (ph.end_progress ?? 1) + 0.0001
+  );
+  for (const ph of activePhases) {
+    if (!ph.action) continue;
+    const actor = (ph.actor_id || "hero").toLowerCase();
+    if (actor === "companion" || actor.includes("comp")) {
+      companionAction = ph.action;
+    } else {
+      heroAction = ph.action;
+    }
+  }
+  return { heroAction, companionAction };
+}
+
 export function buildEnvironment3D(
   envType: string = "sunny_park",
   timeOfDay: string = "morning",
@@ -3386,7 +3659,12 @@ export function buildEnvironment3D(
   const pathTiles: THREE.Object3D[] = [];
 
   const vLow = (visualDesc || "").toLowerCase();
-  const effectiveWeather = vLow.includes("butterfl") ? "butterflies" : weather;
+  const effectiveWeather =
+    /\b(rain|storm|downpour)\b/.test(vLow) ? "rain"
+    : /\b(snow|blizzard|frost)\b/.test(vLow) ? "snow"
+    : vLow.includes("butterfl") ? "butterflies"
+    : vLow.includes("firefl") ? "fireflies"
+    : weather;
 
   const envColors: Record<string, { sky: string; horizon: string; fog: string; ground: string; path: string }> = {
     sunny_park: { sky: "#0284C7", horizon: "#BAE6FD", fog: "#BAE6FD", ground: "#4ADE80", path: "#FDE68A" },
@@ -3429,6 +3707,7 @@ export function buildEnvironment3D(
     volcanic_cavern: { sky: "#450A0A", horizon: "#DC2626", fog: "#7F1D1D", ground: "#1C1917", path: "#EA580C" },
     volcano_island: { sky: "#450A0A", horizon: "#EA580C", fog: "#7F1D1D", ground: "#1C1917", path: "#DC2626" },
     prehistoric_island: { sky: "#0369A1", horizon: "#38BDF8", fog: "#BAE6FD", ground: "#15803D", path: "#FDE68A" },
+    cozy_wooden_cabin: { sky: "#1E1B4B", horizon: "#78350F", fog: "#451A03", ground: "#78350F", path: "#D97706" },
   };
 
   // Dynamic procedural fallback matching narrative keywords for arbitrary custom stories
@@ -3487,8 +3766,8 @@ export function buildEnvironment3D(
   // Gradient Sky Dome
   group.add(createSkyDome(skyTop, skyHorizon));
 
-  // Twinkling stars at night / cyber_space / festival
-  if (timeOfDay === "night" || envType === "cyber_space" || envType === "lantern_festival" || envType === "castle_balcony") {
+  // Twinkling stars at night / cyber_space / festival / explicit starry visual cues
+  if (timeOfDay === "night" || vLow.includes("starry") || vLow.includes("stars") || envType === "cyber_space" || envType === "lantern_festival" || envType === "castle_balcony") {
     for (let s = 0; s < 55; s++) {
       const star = new THREE.Mesh(
         new THREE.SphereGeometry(0.08, 6, 6),
@@ -3512,10 +3791,10 @@ export function buildEnvironment3D(
   groundTex.repeat.set(8, 8);
   const terrainBump = createTerrainBumpTexture();
   const groundMat = new THREE.MeshStandardMaterial({
-    color: "#FFFFFF",
+    color: envType === "snowy_wonderland" || vLow.includes("snow") ? "#CFDDE8" : "#D4E0CE",
     map: groundTex,
-    roughness: 0.88,
-    metalness: 0.02,
+    roughness: 0.94,
+    metalness: 0.0,
     ...(terrainBump ? { bumpMap: terrainBump, bumpScale: 0.065 } : {}),
   });
   const ground = new THREE.Mesh(new THREE.CylinderGeometry(32, 32, 0.8, 56), groundMat);
@@ -3738,35 +4017,25 @@ export function buildEnvironment3D(
     }
   }
 
-  // Sun / Glowing Moon Orb + Soft Halo & Volumetric Rays
+  // Distant Sky Sun / Moon Orb (non-glare sky backdrop element, zero character washout)
   const sunColor = timeOfDay === "night" ? "#FEF9C3" : timeOfDay === "sunset" ? "#F97316" : envType === "cyber_space" ? "#22D3EE" : "#FDE047";
-  const sun = new THREE.Mesh(new THREE.SphereGeometry(1.32, 24, 20), mat(sunColor, 0.2, 0.0, sunColor, 0.95));
-  sun.position.set(6.5, 5.4, -10.5);
-  const sunHalo = new THREE.Mesh(
-    new THREE.SphereGeometry(2.15, 20, 16),
-    new THREE.MeshBasicMaterial({
-      color: sunColor,
-      transparent: true,
-      opacity: 0.16,
-      blending: THREE.AdditiveBlending,
-      depthWrite: false,
-    })
-  );
-  sunHalo.position.copy(sun.position);
-  const rayBeam = new THREE.Mesh(
-    new THREE.ConeGeometry(4.2, 11.5, 20, 1, true),
-    new THREE.MeshBasicMaterial({
-      color: sunColor,
-      transparent: true,
-      opacity: timeOfDay === "night" ? 0.055 : 0.085,
-      blending: THREE.AdditiveBlending,
-      side: THREE.DoubleSide,
-      depthWrite: false,
-    })
-  );
-  rayBeam.position.set(4.5, 2.1, -6.5);
-  rayBeam.rotation.z = 0.42;
-  group.add(sun, sunHalo, rayBeam);
+  const showSkySun = envType !== "crystal_cave" && envType !== "volcanic_cavern" && envType !== "bedroom_cozy";
+  if (showSkySun) {
+    const sun = new THREE.Mesh(new THREE.SphereGeometry(0.92, 24, 20), mat(sunColor, 0.35, 0.0, sunColor, 0.38));
+    sun.position.set(10.5, 8.0, -18.5);
+    const sunHalo = new THREE.Mesh(
+      new THREE.SphereGeometry(1.55, 20, 16),
+      new THREE.MeshBasicMaterial({
+        color: sunColor,
+        transparent: true,
+        opacity: 0.08,
+        blending: THREE.NormalBlending,
+        depthWrite: false,
+      })
+    );
+    sunHalo.position.copy(sun.position);
+    group.add(sun, sunHalo);
+  }
 
   // Fluffy 3D Clouds (skip underwater & bedroom)
   if (envType !== "underwater_kingdom" && envType !== "bedroom_cozy") {
@@ -4169,7 +4438,12 @@ export function buildEnvironment3D(
 
     item.position.set(px, 0, pz);
     const isRoadside = Math.abs(pz) < 3.2;
-    item.userData = { baseX: px, range: 36, speedFactor: isRoadside ? 1.0 : (pz < -3.5 ? 0.65 : 0.92) };
+    item.userData = {
+      baseX: px,
+      range: 36,
+      speedFactor: isRoadside ? 1.0 : (pz < -3.5 ? 0.65 : 0.92),
+      isBreezeSway: variant === 0 || variant === 3 || variant === 5,
+    };
     group.add(item);
     sceneryItems.push(item);
   };
@@ -4193,6 +4467,77 @@ export function buildEnvironment3D(
       }
       makeLandmark(i, px, pz);
     }
+
+    // Dynamic Story-Visual Props Synthesizer: builds environment props directly from collected visual words!
+    if ((vLow.includes("river") || vLow.includes("stream") || vLow.includes("creek") || vLow.includes("pond")) && envType !== "temple_bridge" && envType !== "magical_waterfall") {
+      if (!waterUniforms) {
+        waterUniforms = { uTime: { value: 0 } };
+      }
+      const streamMat = new THREE.MeshStandardMaterial({
+        color: "#0284C7",
+        roughness: 0.14,
+        metalness: 0.18,
+        emissive: "#0369A1",
+        emissiveIntensity: 0.18,
+      });
+      const streamGeo = new THREE.PlaneGeometry(36, 2.4, 24, 4);
+      streamGeo.rotateX(-Math.PI / 2);
+      const stream = new THREE.Mesh(streamGeo, streamMat);
+      stream.position.set(0, 0.025, -4.1);
+      group.add(stream);
+      for (let rs = 0; rs < 10; rs++) {
+        const stone = new THREE.Mesh(new THREE.DodecahedronGeometry(0.24 + (rs % 2) * 0.1), mat("#64748B", 0.85, 0.05));
+        const sx = -14 + rs * 3.1;
+        stone.position.set(sx, 0.14, -2.85 + (rs % 2) * 0.2);
+        stone.userData = { baseX: sx, speedFactor: 0.85 };
+        group.add(stone);
+        sceneryItems.push(stone);
+      }
+    }
+
+    if (vLow.includes("flower") || vLow.includes("blossom") || vLow.includes("meadow") || vLow.includes("petal")) {
+      const fPalette = ["#F43F5E", "#FBBF24", "#A855F7", "#38BDF8", "#FB7185"];
+      for (let fi = 0; fi < 12; fi++) {
+        const fCluster = new THREE.Group();
+        const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.03, 0.35, 6), mat("#16A34A", 0.7, 0));
+        stem.position.y = 0.18;
+        const blossom = new THREE.Mesh(new THREE.SphereGeometry(0.11, 8, 8), mat(fPalette[fi % fPalette.length], 0.35, 0.05, fPalette[fi % fPalette.length], 0.2));
+        blossom.position.y = 0.36;
+        fCluster.add(stem, blossom);
+        const fx = -14 + fi * 2.55;
+        const fz = fi % 2 === 0 ? -2.0 : 2.1;
+        fCluster.position.set(fx, 0, fz);
+        fCluster.userData = { baseX: fx, speedFactor: 0.92, isBreezeSway: true };
+        group.add(fCluster);
+        sceneryItems.push(fCluster);
+      }
+    }
+
+    if (vLow.includes("boulder") || vLow.includes("cliff") || vLow.includes("ruin") || vLow.includes("ancient stone")) {
+      for (let bi = 0; bi < 6; bi++) {
+        const bx = -13 + bi * 5.0;
+        const pillar = new THREE.Mesh(
+          vLow.includes("ruin") ? new THREE.CylinderGeometry(0.32, 0.38, 1.8 + (bi % 2) * 0.6, 10) : new THREE.DodecahedronGeometry(0.75 + (bi % 2) * 0.25),
+          mat("#475569", 0.88, 0.04)
+        );
+        pillar.position.set(bx, vLow.includes("ruin") ? 0.9 : 0.45, -5.2 - (bi % 2) * 1.4);
+        pillar.userData = { baseX: bx, speedFactor: 0.58 };
+        group.add(pillar);
+        sceneryItems.push(pillar);
+      }
+    }
+
+    if (vLow.includes("rainbow") && sceneProp !== "rainbow_hill" && sceneProp !== "rainbow_hillside") {
+      const rColors = ["#EF4444", "#F59E0B", "#FACC15", "#22C55E", "#38BDF8", "#8B5CF6"];
+      rColors.forEach((rc, ri) => {
+        const arc = new THREE.Mesh(
+          new THREE.TorusGeometry(9.0 - ri * 0.26, 0.11, 10, 44, Math.PI),
+          mat(rc, 0.35, 0, rc, 0.28, true, 0.72)
+        );
+        arc.position.set(0, 0.8, -14.5);
+        group.add(arc);
+      });
+    }
   }
 
   // Castle towers for magical_castle & royal_garden
@@ -4210,6 +4555,7 @@ export function buildEnvironment3D(
   // ==================== INTERACTIVE 3D PROPS (BED, BENCH, SLIDE, BOX/CRYSTAL, MAGIC TREE, BRIDGE, BALCONY) ====================
   const activeProp = sceneProp || (
     envType === "bedroom_cozy" ? "bed"
+    : envType === "cozy_wooden_cabin" ? "warm_fireplace_feast"
     : envType === "playground_park" ? "slide"
     : envType === "temple_bridge" ? "bridge"
     : envType === "castle_balcony" ? "balcony"
@@ -4692,11 +5038,12 @@ export function buildEnvironment3D(
     group.add(grassInstanced);
   }
 
-  // 7. Volumetric God Rays for atmospheric morning / sunset / sparkles
+  // 7. Subtle peripheral rays ONLY when sunset or explicitly described in story visuals (never constant glare)
   let godRaysGroup: THREE.Group | undefined;
-  if (timeOfDay === "morning" || timeOfDay === "sunset" || weather === "sparkles") {
+  const wantsSunRays = timeOfDay === "sunset" || vLow.includes("sunbeam") || vLow.includes("sunray") || vLow.includes("god ray") || vLow.includes("light beam");
+  if (wantsSunRays) {
     const lCfg = getEnvironmentLightingConfig(envType, timeOfDay);
-    godRaysGroup = createVolumetricLightBeams(lCfg.sunColor, 0.75);
+    godRaysGroup = createVolumetricLightBeams(lCfg.sunColor, 0.28);
     group.add(godRaysGroup);
   }
 
@@ -5339,6 +5686,9 @@ function animateWorldParticles(world: World3D | null, t: number, scrollSpeed: nu
     });
     world.sceneryItems.forEach((item) => {
       item.position.x = item.userData.baseX;
+      if (item.userData.isBreezeSway) {
+        item.rotation.z = Math.sin(t * 1.45 + (item.userData.baseX || 0) * 0.45) * 0.032;
+      }
     });
     if (world.beatProps?.novelRoadsideProps) {
       world.beatProps.novelRoadsideProps.forEach((prop) => {
@@ -5359,11 +5709,11 @@ function animateWorldParticles(world: World3D | null, t: number, scrollSpeed: nu
     cr.position.y += Math.sin(t * 2.5 + idx) * 0.002;
   });
   if (world.godRaysGroup) {
-    world.godRaysGroup.rotation.y = t * 0.04;
-    const gIntensity = world.godRaysGroup.userData?.vfxIntensity !== undefined ? world.godRaysGroup.userData.vfxIntensity : 1.0;
+    world.godRaysGroup.rotation.y = t * 0.03;
+    const gIntensity = world.godRaysGroup.userData?.vfxIntensity !== undefined ? world.godRaysGroup.userData.vfxIntensity : 0.35;
     world.godRaysGroup.children.forEach((c: any, i) => {
       if (c.material) {
-        c.material.opacity = (0.08 + 0.04 * Math.sin(t * 1.5 + i)) * gIntensity;
+        c.material.opacity = (0.018 + 0.01 * Math.sin(t * 1.4 + i)) * gIntensity;
       }
     });
   }
@@ -5496,8 +5846,15 @@ export function animateCharacterAndWorld3D(
     scrollSpeed = 1.4;
     rig.root.rotation.y = 0.42;
     if (moveAcrossScene) {
-      const runSpan = isPortrait ? 0.38 : 0.8;
-      rig.root.position.x = (isPortrait ? -0.19 : -0.4) + progress * runSpan;
+      const runSpan = isPortrait ? 0.55 : 1.15;
+      rig.root.position.x = (isPortrait ? -0.27 : -0.55) + progress * runSpan;
+    }
+  } else if (action === "cautious_approach" || action === "push_branch" || action === "push_obstacle") {
+    scrollSpeed = action === "cautious_approach" ? 0.45 : 0.15;
+    rig.root.rotation.y = 0.42;
+    if (moveAcrossScene && action === "cautious_approach") {
+      const creepSpan = isPortrait ? 0.35 : 0.75;
+      rig.root.position.x = (isPortrait ? -0.18 : -0.38) + progress * creepSpan;
     }
   } else if (moveAcrossScene) {
     if (action === "jump") {
@@ -5505,9 +5862,11 @@ export function animateCharacterAndWorld3D(
       rig.root.position.x = Math.sin(progress * Math.PI * 2) * jumpSpan;
     } else if (action === "celebrate") {
       rig.root.rotation.y = Math.sin(t * 2.2) * 0.35;
+      rig.root.position.x = Math.sin(progress * Math.PI * 2) * (isPortrait ? 0.15 : 0.32);
     } else if (action === "fly" && isFlyer) {
       scrollSpeed = 1.4;
       rig.root.rotation.y = 0.42;
+      rig.root.position.x = (isPortrait ? -0.22 : -0.45) + progress * (isPortrait ? 0.44 : 0.90);
     }
   }
 
@@ -5666,8 +6025,9 @@ export function animateMultiCharacterStage3D(
     index++;
 
     const placement = placementMap.get(charId);
-    const isSpeaking = Boolean(activeSpeakerId && activeSpeakerId === charId);
-    const mouth = speakerMouthMap[charId] !== undefined ? speakerMouthMap[charId] : 0;
+    const allowLipSync = opts.activeSpeaker !== "narrator" && opts.activeSpeaker !== "none" && Boolean(activeSpeakerId);
+    const isSpeaking = Boolean(allowLipSync && activeSpeakerId === charId);
+    const mouth = allowLipSync && speakerMouthMap[charId] !== undefined ? speakerMouthMap[charId] : 0;
     rig.activeViseme = opts.speakerVisemeMap?.[charId] ?? (isSpeaking ? opts.heroViseme : "REST");
 
     if (placement) {
@@ -5771,6 +6131,10 @@ export function animateMultiCharacterStage3D(
   }
   if (dynamicScrollSpeed === 0 && (opts.heroAction === "walk" || opts.companionAction === "walk" || opts.heroAction === "explore" || opts.companionAction === "explore")) {
     dynamicScrollSpeed = 0.70;
+  } else if (dynamicScrollSpeed === 0 && (opts.heroAction === "fly" || opts.companionAction === "fly")) {
+    dynamicScrollSpeed = 1.2;
+  } else if (dynamicScrollSpeed === 0 && (opts.heroAction === "cautious_approach" || opts.companionAction === "cautious_approach")) {
+    dynamicScrollSpeed = 0.45;
   }
 
   // Animate world atmosphere particles & continuous terrain/prop parallax
@@ -6077,7 +6441,7 @@ export function animateDuoCharacters3D(
     // In 9:16 portrait, use depth-staggered positioning (+-0.35m Z) with balanced X separation (0.54m)
     // to provide visual breathing room without pushing characters into lateral clipping zones
     const walkSep = isPortrait ? 0.54 : 0.58;
-    const gentleFloat = moveAcrossScene ? Math.sin(progress * Math.PI) * (isPortrait ? 0.08 : 0.28) - (isPortrait ? 0.04 : 0.14) : 0;
+    const gentleFloat = moveAcrossScene ? Math.sin(progress * Math.PI) * (isPortrait ? 0.14 : 0.48) - (isPortrait ? 0.07 : 0.24) : 0;
     const heroZ = isPortrait ? 0.35 : 0.38;
     const compZ = isPortrait ? -0.35 : -0.32;
     heroRig.root.position.set(gentleFloat - walkSep, 0, heroZ);
@@ -6162,6 +6526,15 @@ export function animateDuoCharacters3D(
     companionRig.root.position.set(flyDist, 0, flyCompZ);
   }
 
+  if (scrollSpeed === 0) {
+    const hLow = (heroAction || "").toLowerCase();
+    const cLow = (companionAction || "").toLowerCase();
+    if (hLow === "run" || cLow === "run") scrollSpeed = 1.4;
+    else if (hLow === "fly" || cLow === "fly") scrollSpeed = 1.2;
+    else if (hLow === "walk" || cLow === "walk" || hLow === "bridge_cross" || cLow === "bridge_cross") scrollSpeed = 0.70;
+    else if (hLow === "explore" || cLow === "explore" || hLow === "cautious_approach" || cLow === "cautious_approach") scrollSpeed = 0.55;
+  }
+
   const duoRigs = companionRig ? [heroRig, companionRig] : [heroRig];
   enforceDynamicDuoSpacing(heroRig, companionRig, isPortrait);
   if (world?.beatProps) {
@@ -6172,6 +6545,7 @@ export function animateDuoCharacters3D(
 
   // Reset world group x-offset when not walking (parallax only active on walk)
   const isWalkingDuo =
+    scrollSpeed > 0 ||
     interaction === "walk_and_talk" ||
     interaction === "explore_duo" ||
     heroAction === "walk" ||
